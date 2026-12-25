@@ -1,0 +1,1632 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f6fa">
+<meta name="referrer" content="no-referrer">
+<title>AI Agent 开发 · 学前小调查 V6</title>
+<style>
+:root{
+  --ink:#192442;--muted:#62708b;--brand:#4748d9;--accent:#5053e6;--soft:#eff0ff;
+  --line:#e5e8f1;--border:#dfe3ed;--paper:white;--shadow:0 4px 14px #29366204,0 1px 3px #29366203;
+  --radius:20px;--offset:22px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{background:#f5f6fa;color:var(--ink);scroll-padding-top:var(--offset);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0}
+button,input,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button{background:none;padding:0;border:0;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,a:focus-visible,.option:has(:focus-visible),.level:has(:focus-visible){outline:3px solid #827eff;outline-offset:3px}
+:focus:not(:focus-visible),[tabindex="-1"]:focus{outline:0}
+[hidden]{display:none!important}
+.ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;vertical-align:middle}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%);border:0}
+.wrapper{max-width:1152px;margin:auto;padding:30px 26px 64px}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;background:linear-gradient(109deg,#e4e9ff 0%,#eeefff 54%,#e4e4ff 100%);padding:36px 40px 34px;min-height:210px;display:flex;align-items:center}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#939ce12b 1px,transparent 1px),linear-gradient(90deg,#939ce12b 1px,transparent 1px);background-size:27px 27px;mask-image:linear-gradient(90deg,transparent 42%,#000 88%);-webkit-mask-image:linear-gradient(90deg,transparent 42%,#000 88%);z-index:-2}
+.hero-art{position:absolute;right:2.2%;height:100%;width:36%;bottom:0;z-index:-1}
+.hero-text{max-width:70%}
+h1{font-size:clamp(32px,3.5vw,42px);letter-spacing:-.025em;line-height:1.32;font-weight:800;color:#1b2549}
+h1 .agent{font-family:"Segoe UI",Arial,sans-serif;letter-spacing:-.038em}
+h1 .mark{position:relative;white-space:nowrap;display:inline-block;margin-left:.32em}
+.mark svg{width:102%;position:absolute;left:-1%;bottom:-.025em;z-index:-1;height:.32em}
+.hero-text p{font-size:16px;color:#44516e;margin:14px 0 21px;text-wrap:balance}
+.meta{display:flex;align-items:center;flex-wrap:wrap;color:#414e74;font-weight:500;font-size:14px;gap:18px}
+.meta span{display:inline-flex;align-items:center;gap:7px}
+.meta .ic{width:17px;height:17px;color:#5053bf;stroke-width:1.9}
+.meta span+span:before{content:"";height:13px;background:#bdc4e4;width:1px;margin-right:11px}
+.layout{display:grid;grid-template-columns:246px minmax(0,1fr);align-items:start;gap:22px;margin-top:24px}
+.sidebar{position:sticky;top:22px;min-width:0;max-height:calc(100vh - 44px);overflow:auto;scrollbar-width:thin}
+.panel,.question,.summary{border:1px solid var(--line);background:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow)}
+.panel{padding:22px 15px 16px}
+.progress{padding:0 7px}
+.progress-top{display:flex;align-items:baseline;justify-content:space-between;font-size:16px;font-weight:700}
+.digits{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:500;font-size:14px;white-space:nowrap}
+.digits b{font-size:20px;line-height:1;font-weight:700;color:var(--brand)}
+.meter{height:7px;background:#eceef7;border-radius:10px;margin:13px 0 21px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--accent);border-radius:10px;transition:width .22s ease}
+.navs{display:grid;gap:5px}
+.nav-item{display:flex;gap:11px;align-items:center;width:100%;text-align:left;padding:13px 12px;line-height:1.4;border-radius:11px;color:#4d5871;transition:background .15s}
+.nav-item .ic{color:#707e9b;width:19px;height:19px}
+.nav-item small{font-size:13px;letter-spacing:.04em;color:#72809a;margin-left:auto;font-variant-numeric:tabular-nums;font-weight:400}
+.nav-item.current{color:var(--brand);background:var(--soft);font-weight:650}
+.nav-item.current .ic,.nav-item.current small{color:var(--brand)}
+.nav-item small .ic{width:17px;height:17px;color:var(--brand)}
+.jump{border-top:1px solid var(--line);margin:15px 5px 0;padding-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 17px;min-height:44px;line-height:1.45;font-size:15px;font-weight:600;border:1px solid var(--border);background:white;border-radius:11px;transition:background .16s,color .16s,border .16s}
+.btn .ic{width:18px;height:18px}
+.btn.light{color:var(--brand);border-color:#d7dafb}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:white}
+.jump .btn{width:100%}
+.side-note,.footer-note{display:flex;align-items:center;justify-content:center;gap:5px;color:#717b91;font-size:13px}
+.side-note{margin-top:16px}
+.side-note .ic,.footer-note .ic{width:15px;height:15px}
+.mobile-panel{display:none}
+main{min-width:0}
+.group{display:grid;gap:16px}
+.group+.group{margin-top:16px}
+.question,.summary{padding:26px 29px 28px}
+.question.flash{animation:found 1.1s ease-out}
+@keyframes found{0%,30%{box-shadow:0 0 0 3px #acaff9}100%{box-shadow:0 0 0 3px transparent}}
+.qhead{display:flex;align-items:baseline;gap:13px}
+.qno{font:700 22px/1.4 "Segoe UI",Arial,sans-serif;letter-spacing:-.03em;color:var(--brand);font-variant-numeric:tabular-nums;flex-shrink:0}
+.qhead h2{font-size:19px;font-weight:650;line-height:1.55;letter-spacing:.005em;text-wrap:balance}
+.type{color:#596782;background:#f1f3f8;font-size:12px;line-height:1.5;white-space:nowrap;margin-left:auto;border-radius:6px;padding:3px 8px;align-self:flex-start;margin-top:3px;flex:none;font-weight:500;min-width:5.5em;text-align:center}
+.question.done .type{background:var(--soft);color:var(--brand)}
+.hint{color:var(--muted);font-size:14px;margin-top:7px;line-height:1.65}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 13px;margin-top:19px}
+.option,.level{position:relative;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:background .14s,border-color .14s,color .14s}
+.option{min-height:53px;padding:13px 14px;display:flex;align-items:center;gap:11px;font-size:15px;color:#303b57;border:1px solid var(--border);border-radius:11px;line-height:1.55}
+.option input,.level input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.box{width:18px;height:18px;flex:none;border-radius:5px;border:1.5px solid #afb8cb;display:grid;place-items:center;background:white}
+.box .ic{width:14px;height:14px;color:white;stroke-width:3.2;opacity:0}
+.option.selected,.level.selected{color:#363bb6;border-color:#7779f4;background:#f2f3ff}
+.option.selected .box{border-color:var(--accent);background:var(--accent)}
+.option.selected .box .ic{opacity:1}
+.matrix{margin-top:17px}
+.concept-row{display:grid;grid-template-columns:minmax(132px,1.7fr) repeat(5,minmax(0,1fr));align-items:center;gap:7px;border-top:1px solid #eef0f6;padding:12px 0}
+.concept-row:last-child{padding-bottom:0}
+.concept{font-weight:600;font-size:15px;line-height:1.5}
+.concept em{display:block;color:#6e7991;font-size:13px;font-weight:400;font-style:normal}
+.concept-row.miss .concept{color:var(--brand)}
+.concept-row.miss .concept::after{content:"待选择";font-size:12px;font-weight:500;margin-left:5px;color:var(--brand)}
+.level{display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:9px;color:#414c67;min-height:43px;font-size:14px}
+.level.selected{font-weight:650;box-shadow:inset 0 0 0 1px #7779f4}
+.summary{margin-top:22px}
+.section-title{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px}
+.section-title .ic{color:var(--brand);width:23px;height:23px}
+.remain{background:#f6f7fc;border-radius:14px;padding:18px 19px;margin-top:17px}
+.remain p{font-size:14px;color:#58647d}
+#missing{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+#missing button{background:white;border:1px solid #dadff1;color:#464db4;font-size:14px;min-width:40px;min-height:40px;padding:5px;border-radius:9px;font-weight:600}
+.remain .btn{margin-top:18px}
+.summary-actions{display:flex;gap:10px;flex-wrap:wrap;margin:17px 0}
+.action-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 4px 0}
+.text-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#66738d;font-size:14px;padding:9px 2px;min-height:42px}
+.text-btn .ic{width:15px;height:15px}
+.footer-note{display:none}
+dialog{color:var(--ink);padding:0;border:0;border-radius:20px;max-width:calc(100vw - 28px);box-shadow:0 14px 70px #1d244640}
+dialog::backdrop{background:#15214875;backdrop-filter:blur(3px)}
+#confirmDialog{width:364px;padding:25px}
+#confirmDialog h2{font-size:20px}
+#confirmDialog p{color:var(--muted);margin:12px 0 22px}
+.buttons{display:flex;gap:12px;justify-content:flex-end}
+#viewer{width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;background:#edf0f8;border-radius:0;padding:10px 8px;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom));overflow:hidden}
+#viewer[open]{display:flex;flex-direction:column;align-items:center;gap:8px}
+#viewer::backdrop{background:#edf0f8;backdrop-filter:none}
+#sheetArea{flex:1;width:100%;min-height:0;display:flex;flex-direction:column;align-items:center;overflow:auto;overscroll-behavior:contain}
+#sheet{display:block;margin:auto;max-width:100%;border-radius:12px;background:white;flex-shrink:0}
+.viewer-bar{width:100%;max-width:940px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
+.viewer-bar .text-btn{padding:9px 6px;color:#414d69}
+.viewer-bar .text-btn .ic{width:18px;height:18px}
+#flip{display:flex;align-items:center;gap:10px}
+#flip output{font-size:14px;font-variant-numeric:tabular-nums}
+#flip button{width:44px;height:41px;padding:0;display:grid;place-items:center;background:white;border:1px solid #dce0ed;border-radius:10px}
+#viewHint{font-size:13px;color:#596581;line-height:1.5}
+.viewer-bar .btn{font-size:14px;white-space:nowrap;padding:9px 14px;min-height:41px}
+#navDialog{width:350px;padding:20px}
+#navDialog .section-title{font-size:17px;justify-content:space-between;margin-bottom:10px}
+#navDialog .jump{margin-left:0;margin-right:0}
+body.locked{overflow:hidden}
+@media(hover:hover){
+  .option:not(.selected):hover,.level:not(.selected):hover,.btn:not(.primary):hover,#missing button:hover{background:#f7f7ff;border-color:#9b9df1}
+  .nav-item:not(.current):hover,.answer-row:hover{background:#f6f7fc}
+  .btn.primary:hover{background:#3d40c7}
+  .text-btn:hover{color:var(--brand)}
+}
+@media(min-width:861px) and (max-width:1010px){
+  .wrapper{padding-left:20px;padding-right:20px}
+  .hero{padding-left:29px;min-height:185px}.hero-art{right:0}
+  .layout{grid-template-columns:213px minmax(0,1fr);gap:16px}
+  .panel{padding:18px 10px 13px}
+  .nav-item{padding:12px 10px;gap:8px;font-size:14px}
+  .question,.summary{padding:22px}
+  .choices{gap:10px}
+  .option{font-size:14px;padding:12px}
+  .level{font-size:13px}
+}
+@media(max-width:860px){
+  :root{--offset:78px}
+  .wrapper{padding:16px 17px 40px}
+  .layout{display:block;margin-top:12px}
+  .sidebar{display:none}
+  .hero{padding:28px 24px;min-height:185px}
+  .hero-text{max-width:68%}
+  .hero-text p{font-size:15px;margin:10px 0 17px}
+  .hero-art{width:34%;right:.5%}
+  .mobile-panel{position:sticky;top:0;z-index:8;display:flex;align-items:center;gap:16px;border-bottom:1px solid #e7eaf4;background:#f5f6faf5;backdrop-filter:blur(9px);margin:0 -17px 12px;padding:9px 21px;min-height:57px}
+  .mobnav{color:#354263;font-weight:600;display:flex;align-items:center;gap:6px;min-height:40px;flex-shrink:0;font-size:14px}
+  .mobnav .ic{width:17px;height:17px;color:var(--brand)}
+  .mprogress{display:flex;flex:auto;align-items:center;gap:12px}
+  .mprogress .meter{flex:1;margin:0;height:6px}
+  .mprogress .digits{font-size:13px}
+  .mprogress .digits b{font-size:16px}
+  .moblink{color:var(--brand);font-size:14px;font-weight:600;display:flex;gap:3px;align-items:center;min-height:40px}
+  .moblink .ic{width:15px;height:15px}
+  .mobile-panel.finished .moblink{background:var(--accent);color:white;min-height:34px;padding:0 10px;border-radius:9px}
+  .footer-note{display:flex}
+  .question,.summary{padding:23px 22px}
+}
+@media(max-width:680px){
+  :root{--radius:16px;--offset:68px}
+  .wrapper{padding:12px 12px 32px}
+  .hero{padding:22px 19px 19px;border-radius:19px}
+  .hero-text{max-width:100%;width:100%}
+  .hero-art{width:40%;height:auto;bottom:auto;top:6px;right:1%;max-height:120px}
+  h1{font-size:clamp(24px,6.6vw,30px);line-height:1.28}
+  h1 .mark{display:table;margin:1px 0 0}
+  .hero-text p{font-size:14px;margin:15px 0 12px;line-height:1.6;max-width:98%}
+  .meta{gap:11px;font-size:12px}
+  .meta span{gap:4px}
+  .meta span+span:before{height:11px;margin-right:7px}
+  .meta .ic{width:15px;height:15px}
+  .layout{margin-top:5px}
+  .mobile-panel{margin:0 -12px 7px;padding:7px 16px;min-height:53px;gap:13px}
+  .group{gap:12px}.group+.group{margin-top:12px}
+  .question,.summary{padding:19px 16px 18px}
+  .qhead{gap:9px}
+  .qno{font-size:18px}
+  .qhead h2{font-size:17px;line-height:1.5}
+  .type{font-size:11px;line-height:1.55;padding:2px 6px;margin-top:2px;min-width:5.3em}
+  .hint{font-size:13px;margin-top:8px}
+  .choices{grid-template-columns:1fr;gap:8px;margin-top:15px}
+  .choices.short{grid-template-columns:1fr 1fr}
+  .option{min-height:47px;gap:10px;padding:11px 12px;font-size:14px;border-radius:10px}
+  .short .option{padding-left:10px;padding-right:8px;gap:8px}
+  .box{width:17px;height:17px}
+  .matrix{margin-top:13px}
+  .concept-row{grid-template-columns:repeat(5, minmax(0,1fr));gap:5px;padding:12px 0}
+  .concept{grid-column:1/-1;margin-bottom:5px;font-size:14px}
+  .concept em{display:inline;margin-left:7px}
+  .level{font-size:clamp(11px,3.25vw,14px);border-radius:8px;min-height:42px}
+  .summary{margin-top:16px}
+  .section-title{font-size:19px}
+  .remain{padding:15px}
+  .summary-actions .btn{flex:1;font-size:14px;padding:10px 7px;gap:6px}
+  .action-footer{flex-wrap:wrap;gap:0 10px;margin:12px 2px 0}
+  .footer-note{width:100%;order:3;margin-top:10px}
+  .action-footer .text-btn{font-size:13px}
+}
+@media(max-width:360px){
+  .hero{padding:18px 14px}.hero-art{width:37%;top:10px}
+  .meta{gap:8px}.meta span+span:before{margin-right:3px}
+  .question,.summary{padding:16px 12px}
+  .mobile-panel{padding-left:12px;padding-right:12px;gap:9px}
+  .mprogress{gap:7px}
+  .option{font-size:13px}
+  .qhead h2{font-size:16px}
+  .concept-row{gap:3px}
+  .level{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* 题目和追问按顺序留在同一页，手动导航直接定位。 */
+html{scroll-behavior:auto;overflow-anchor:none}
+.hero-text p{max-width:100%;text-wrap:pretty}
+#followCount{font-size:12px;color:#6a7690;margin-top:5px}
+.meter{margin-top:10px}
+.openAllNav{display:flex;width:100%;gap:8px;margin-top:6px;padding-bottom:2px}
+.side-note{margin-top:6px}
+.group{display:block}
+.group+.group{margin-top:28px}
+.mainq+.mainq{margin-top:16px}
+.groupTitle{display:flex;align-items:center;gap:10px;font-weight:700;color:#263355;font-size:18px;margin:0 5px 14px}
+.groupTitle .ic{color:#5053df}
+.groupTitle:after{content:"";height:1px;background:#dde1ed;flex:1;margin-left:4px}
+
+#summary{margin-top:25px}
+.summaryHead{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+#summaryCount{font-size:14px;color:var(--brand);font-weight:600}
+#unfinished{border-radius:11px;padding:12px 15px;margin-top:18px;background:#f6f7fc}
+#unfinished summary{cursor:pointer;font-size:14px;color:#566282;line-height:1.55}
+#navDialog{max-height:92vh;max-height:92dvh;width:488px;padding:20px}
+#navDialog .section-title{margin:0 0 4px}
+#menu{display:grid;gap:13px}
+.menuHint{font-size:13px;color:#63708b;margin:3px 0 13px}
+.nav-unit{display:flex;flex-direction:column;gap:6px}
+.nav-unit h3{font-size:14px;color:#465276;font-weight:600}
+.grid{display:flex;gap:7px;flex-wrap:wrap}
+.grid button{font-size:14px;flex:none;min-width:45px;height:39px;padding:0 6px;border-radius:9px;background:white;border:1px solid var(--border);color:#536184;font-weight:600}
+.grid button.filled{color:var(--brand);background:var(--soft);border-color:var(--soft)}
+.grid button.active{box-shadow:inset 0 0 0 2px var(--accent);border-color:transparent}
+.grid button:hover{border-color:var(--accent)}
+@media(max-width:860px){
+  .sidebar{display:none}
+  .mobile-panel .jumpReport{white-space:nowrap;gap:4px;flex-shrink:0}
+  .mobile-panel .jumpReport .selectedCount{font-size:12px;min-width:14px;color:inherit}
+  .mobile-panel.finished .moblink{background:transparent;color:var(--brand);padding:0}
+  .meta{gap:10px;font-size:13px}
+  .meta span+span:before{margin-right:4px}
+}
+@media(max-width:680px){
+  .hero-text p{line-height:1.7;margin-top:11px;margin-bottom:11px}
+  .meta{font-size:12px;gap:8px}
+  .group+.group{margin-top:22px}
+  .mainq+.mainq{margin-top:12px}
+  .groupTitle{font-size:16px;margin:0 3px 12px;gap:8px}
+  .option{gap:9px}
+  .short .option{gap:6px;padding-right:7px}
+  #navDialog{padding:14px}
+  .grid button{min-width:39px}
+  .grid{gap:6px}
+  #summaryCount{font-size:13px}
+}
+@media(max-width:370px){
+  .meta{font-size:11px;gap:6px}
+  .meta .ic{width:13px;height:13px}
+  .short .option{font-size:12px;gap:5px;padding-left:7px}
+  .mobile-panel{gap:9px}
+  .mprogress{gap:6px}
+  .summary-actions .btn{font-size:13px}
+}
+
+
+/* 导出入口随目录排版，补充选项和主选项独立。 */
+.report-link{border-top:1px solid var(--line);margin:12px 0 -4px;padding-top:7px}
+.report-link button{display:flex;align-items:center;width:100%;padding:11px 12px;gap:11px;border-radius:10px;color:#58647c;text-align:left;font-size:14px}
+.report-link button:hover,.openAllNav:hover{color:var(--brand);background:#f7f8fc}
+.report-link .ic{width:18px;height:18px;color:#707e9b}
+.report-link .tail{margin-left:auto;width:16px;height:16px}
+.openAllNav{border-radius:9px;padding:8px 4px 5px;font-size:13px}
+.moblink.jumpReport{color:#55617b;font-size:13px;font-weight:500}
+.hero-text p{max-width:98%;text-wrap:balance}
+#summaryCount{font-weight:500;color:var(--muted)}
+.summary-actions{margin-top:16px;gap:9px}
+.summary-actions .btn{min-height:41px;padding:9px 15px;font-size:14px;color:#4a5870;gap:7px;font-weight:500}
+.summary-actions .btn.light{background:#f3f4ff;color:#424ab5;border-color:#e0e2fb;font-weight:600}
+.summary-actions .btn:hover{background:#edf0ff;border-color:#c6ccf7}
+#copyNote,#manualCopy{font-size:14px;color:#4b5393;margin-top:12px}
+#fallbackText{font-family:inherit;font-size:14px;line-height:1.7;display:block;resize:vertical;border-radius:10px;width:100%;color:var(--ink);background:#fafbfe;padding:10px;border:1px solid var(--border);margin-top:9px}
+@media(max-width:860px){
+  .mobile-panel .jumpReport{gap:4px}
+}
+@media(max-width:680px){
+  .hero-text p{max-width:100%}
+  .summary-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .summary-actions .btn{padding:9px 6px;gap:6px;font-size:14px}
+  #summaryCount{font-size:12px}
+}
+@media(max-width:370px){
+  .summary-actions .btn{font-size:13px}
+  #summaryCount{font-size:11px}
+  .mobile-panel .jumpReport{gap:2px;font-size:12px}
+}
+
+
+
+/* 让每个选项和它的追问共享外框，不移动相邻栏里的选项。 */
+.choices{align-items:stretch}
+.choice-unit,.choice-stack{min-width:0}
+.choice-unit:not(.linked){display:flex}
+.choice-unit:not(.linked)>.option{width:100%}
+.choice-stack{display:flex;flex-direction:column;gap:11px}
+.choice-unit{border-radius:11px}
+.choice-unit.flash{animation:found 1.1s ease-out}
+.option-shell{position:relative;display:flex;min-width:0}
+.option-shell>.option{width:100%;padding-right:39px}
+.option-shell .toggle{position:absolute;inset:1px 1px 1px auto;width:39px;display:grid;place-items:center;color:#666aae;border-radius:9px;touch-action:manipulation}
+.option-shell .toggle:hover{background:#5e65dc0c;color:#343bbd}
+.toggle .ic{width:17px;height:17px}
+.toggle[aria-expanded=true] .ic{transform:rotate(180deg)}
+.toggle:before{content:"";width:1px;height:17px;background:#d4d8f6;position:absolute;left:0}
+.linked.chosen{background:#f6f7ff;box-shadow:inset 0 0 0 1px #969af1}
+.linked.chosen .option-shell>.option{font-weight:600;border-color:transparent;color:#353a9e;background:transparent}
+.extraq.question{background:none;box-shadow:none;padding:0 13px 13px;border:none;border-radius:0;margin:0}
+.fold{display:flex;align-items:baseline;position:relative;width:100%;text-align:left;min-height:36px;gap:8px;padding:1px 0 10px 30px;line-height:1.55;touch-action:manipulation;color:#263455;border-radius:5px}
+.fold-text{flex:1;min-width:0;font-size:14px;overflow-wrap:anywhere}
+.childTitle{font-weight:550;text-wrap:pretty}
+.fold:hover .childTitle{color:var(--brand)}
+.fold .noreply{font-size:12px;color:#6a7490;flex-shrink:0;font-weight:400;white-space:nowrap}
+.turn{display:block;position:absolute;pointer-events:none;top:-8px;left:9px;width:14px;height:20px;border-left:1.5px solid #9da4e6;border-bottom:1.5px solid #9da4e6;border-bottom-left-radius:6px}
+.compact-answer{font-size:13px;line-height:1.55;color:#536093}
+.linked.collapsed .extraq{padding-bottom:1px}
+.linked.collapsed .fold{padding-bottom:12px}
+.linked.collapsed .childTitle{color:#596481;font-size:13px;font-weight:400}
+.extra-choices{display:flex;flex-wrap:wrap;gap:7px;padding:0 1px 1px}
+.extra-choices .option{padding:8px 10px;min-height:38px;font-size:13px;line-height:1.45;border-radius:8px;gap:7px;color:#3d4966;border:1px solid #dadeef;background:#fff;max-width:100%;overflow-wrap:anywhere}
+.extra-choices .option .box{width:15px;height:15px;border:1.25px solid #bec6dc;border-radius:4px}
+.extra-choices .option .box .ic{width:12px;height:12px}
+.extra-choices .option.selected{background:#e5e8ff;color:#333ca6;border-color:#a4abfa}
+.extra-choices .option.selected .box{border-color:#565bd9;background:#565bd9}
+.option,.level,.fold,.toggle{-webkit-tap-highlight-color:transparent}
+@media(min-width:861px) and (max-width:1010px){
+  .choice-stack{gap:10px}
+  .extraq.question{padding-left:10px;padding-right:10px}
+  .extra-choices .option{font-size:13px;padding:8px}
+  .fold{padding-left:26px}
+}
+@media(max-width:680px){
+  .choice-unit{border-radius:10px}
+  .option-shell>.option{padding-right:37px}
+  .option-shell .toggle{width:37px}
+  .extraq.question{padding:0 11px 12px}
+  .extra-choices .option{min-height:40px;padding:8px 9px;font-size:13px}
+  .fold{padding-left:27px;padding-bottom:9px}
+  .fold .turn{left:8px}
+  .fold .noreply{font-size:11px}
+  .fold-text{font-size:14px}
+  .linked.collapsed .fold{padding-bottom:10px}
+  .qhead h2{text-wrap:pretty}
+}
+@media(max-width:360px){
+  .extra-choices .option{padding:8px;font-size:12px}
+  .extraq.question{padding:0 9px 10px}
+  .fold-text{font-size:13px}
+  .fold{padding-left:26px}
+  .turn{left:7px}
+}
+/* 汇总保留每个主选项和所选补充内容的对应关系。 */
+.answer-list{margin-top:17px;border-top:1px solid var(--line)}
+.review-block{padding:14px 0 11px;border-bottom:1px solid var(--line)}
+.review-question{display:flex;width:100%;padding:4px 0;text-align:left;align-items:baseline;color:#233254;font-size:16px;line-height:1.6;font-weight:650;gap:10px}
+.review-question .idx{font:700 15px/1.45 "Segoe UI",Arial,sans-serif;color:var(--brand);width:22px;flex-shrink:0}
+.review-question .ic{margin-left:auto;width:16px;height:16px;color:#8a94b3;align-self:center}
+.review-question:hover{color:var(--brand)}
+.recap-content{margin-left:27px}
+.answer-row{display:block;font-size:14px;width:100%;padding:8px 6px;text-align:left;line-height:1.65;color:#41506e;border:0;border-radius:8px;overflow-wrap:anywhere}
+.linked-row+.linked-row{margin-top:2px}
+.recap-choice{color:#344363;font-weight:550;display:block}
+.recap-detail{display:block;position:relative;margin-top:3px;color:#525e82;padding:1px 0 0 23px}
+.recap-detail .turn{left:3px;top:0;height:13px;width:13px}
+.recap-detail b{font-weight:550;color:#4b51b2;margin-right:9px}
+.compact-row{padding-top:4px}
+@media(max-width:680px){
+  .review-question{font-size:15px;gap:6px}
+  .review-question .idx{font-size:14px;width:21px}
+  .recap-content{margin-left:23px}
+  .answer-row{padding:6px 4px;font-size:13px}
+  .recap-detail{padding-left:18px}
+  .recap-detail .turn{left:2px;top:0;width:10px;height:12px}
+  .recap-detail b{margin-right:6px}
+}
+
+
+.sample-code,.case-lines{font-size:14px;line-height:1.7;margin:15px 0 16px;color:#263757;border:1px solid #e0e6f4;border-radius:12px;background:#f6f8fd}
+.sample-code{padding:14px 19px;tab-size:4}
+.sample-code code,.case-lines.literal dd{font:14px/1.65 "Cascadia Code",Consolas,"SFMono-Regular","Microsoft YaHei",monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+.py-kw{color:#6341ad;font-weight:650}
+.py-num{color:#a84517}
+.py-str{color:#087463}
+.case-lines{padding:2px 16px}
+.case-lines div{display:grid;grid-template-columns:90px minmax(0,1fr);align-items:baseline;gap:12px;padding:9px 0}
+.case-lines div+div{border-top:1px solid #e2e8f4}
+.case-lines dt{font-size:13px;color:#566380;font-weight:550}
+.case-lines dd{margin:0;overflow-wrap:anywhere}
+.case-lines.literal div{grid-template-columns:112px minmax(0,1fr)}
+@media(max-width:680px){
+  .sample-code,.case-lines{font-size:13px;margin:12px 0;border-radius:10px}
+  .sample-code code,.case-lines.literal dd{font-size:13px}
+  .sample-code{padding:10px 12px}
+  .case-lines{padding:0 12px}
+  .case-lines div{grid-template-columns:68px minmax(0,1fr);gap:7px}
+  .case-lines dt{font-size:12px}
+  .case-lines.literal div{display:block}
+  .case-lines.literal dd{margin-top:3px}
+}
+@media(max-width:360px){.sample-code code,.case-lines.literal dd{font-size:12px}}
+
+/* 进阶选做的进度独立显示。 */
+.nav-item{padding-top:10px;padding-bottom:10px}
+.opt-nav{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin:7px 0 0;padding:13px 11px 1px;text-align:left;color:#626e8a;font-size:13px;font-weight:550}
+.opt-nav span{font:600 13px "Segoe UI",Arial,sans-serif;color:#5965a0}
+.groupTitle .opt-badge{font-size:12px;font-weight:500;background:#e6ecfb;padding:2px 8px;border-radius:5px;color:#485b96}
+.practice-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 5px 16px;color:#515f7f;font-size:14px;line-height:1.7}
+.practice-intro .jumpReport{font-size:13px;color:var(--brand);flex-shrink:0;align-items:center;display:flex;gap:4px;padding:6px 0}
+.practice-intro .jumpReport .ic{width:15px;height:15px}
+.question.practice .choices{grid-template-columns:1fr;gap:8px;margin-top:0}
+.practice .option{min-height:45px;padding:10px 14px;align-items:flex-start;gap:11px;font-size:15px;overflow-wrap:anywhere}
+.practice .box{margin-top:3px}
+.practice .opt-letter{flex:none;color:#58678a;width:15px;font-size:14px;font-weight:600;text-align:center;line-height:1.68}
+.practice .selected .opt-letter{color:var(--brand)}
+.practice .exclusive{font-size:14px;color:#586687;background:#fafbfe;border-style:dashed}
+.practice .exclusive.selected{background:#f2f3ff;border-style:solid;color:var(--brand)}
+.certainty{margin-top:15px;padding-top:13px;display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;border-top:1px solid #edf0f6}
+.certainty .prompt{font-size:14px;color:#4c5a79}
+.certainty .prompt small{font-size:12px;margin-left:7px;color:#687793}
+.cert-buttons{display:flex;gap:6px;flex-wrap:wrap}
+.cert-buttons button{background:white;border:1px solid #dce1ef;color:#526281;padding:6px 13px;border-radius:8px;font-size:13px;touch-action:manipulation}
+.cert-buttons button:hover{border-color:#adb3e2}
+.cert-buttons button[aria-pressed=true]{border-color:#9ca1ee;background:#eef0ff;color:#3e43b0}
+.advanced-response{display:grid;gap:3px}
+.advanced-response .chosen-detail{color:#586789;display:block;font-size:13px}
+.response-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.response-line strong{font-size:14px;color:#3946ae}
+.response-line .sure{font-size:12px;color:#5b6583;background:#f1f4fa;border-radius:5px;padding:1px 6px}
+.summaryHead{flex-wrap:wrap}
+#summaryCount{white-space:normal}
+@media(min-width:861px) and (max-height:750px){
+  .panel{padding-top:16px;padding-bottom:11px}
+  .navs{gap:3px}
+  .nav-item{padding-top:8px;padding-bottom:8px}
+  .opt-nav{margin-top:3px;padding-top:9px}
+  .report-link{margin-top:8px;padding-top:3px}
+}
+@media(max-width:680px){
+  .practice .option{font-size:14px;gap:8px;padding:10px 11px}
+  .practice .opt-letter{font-size:13px;width:12px}
+  .practice .box{margin-top:2px}
+  .practice .exclusive{font-size:13px}
+  .practice-intro{display:block;font-size:13px;padding:0 3px 9px}
+  .practice-intro .jumpReport{margin-top:2px}
+  .practice .qhead{gap:7px}
+  .certainty{margin-top:13px;padding-top:10px;gap:8px}
+  .certainty .prompt{font-size:13px}
+  .cert-buttons{display:grid;grid-template-columns:1fr 1fr 1fr;width:100%}
+  .cert-buttons button{font-size:13px;padding:7px 2px}
+  .response-line{gap:6px}
+  .advanced-response .chosen-detail{font-size:12px}
+  .groupTitle .opt-badge{font-size:11px}
+}
+@media(max-width:360px){.practice .option{padding:9px;font-size:13px}.cert-buttons button{font-size:12px}}
+
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4.5 16H4a2 2 0 0 1-2-2V5a3 3 0 0 1 3-3h9a2 2 0 0 1 2 2v.5"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 2v7h7M8 13h8M8 17h6"/></symbol>
+  <symbol id="i-sheet" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="18" rx="3"/><rect x="9" y="2" width="6" height="4" rx="1.5" fill="#edf0ff"/><path d="M9 11h6M9 16h4"/></symbol>
+  <symbol id="i-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M9 9l4 12 2.2-5.8L21 13zM16 16l5 5M9 2v3M2 9h3M4 4l2 2M13 6l2-2M4 15l2-2"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M6 9l3 3-3 3M12 15h5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M10 3.5C11.4 10 12.5 11 19 12.5 12.5 14 11.4 15 10 21.5 8.5 15 7.5 14 1 12.5 7.5 11 8.5 10 10 3.5ZM19 2v6M16 5h6"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="4"/><path d="M12 3v4M10 3h2M8.5 12v3M15.5 12v3M1 12v3M23 12v3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5.5 5.5L20 6.5"/></symbol>
+  <symbol id="i-done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.8 12l3 3 5.7-6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M2 5h1M2 12h1M2 19h1"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-restore" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.6 7"/></symbol>
+  <symbol id="i-shot" viewBox="0 0 24 24"><path d="M3 8V4q0-1 1-1h4M16 3h4q1 0 1 1v4M21 16v4q0 1-1 1h-4M8 21H4q-1 0-1-1v-4"/><circle cx="12" cy="12" r="4"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+</defs></svg>
+<div class="wrapper">
+<header class="hero" id="top">
+  <div class="hero-text">
+    <h1><span class="agent">AI Agent</span> 开发<span class="mark">学前小调查<svg aria-hidden="true" viewBox="0 0 215 14" preserveAspectRatio="none"><path fill="#ffd563" d="M2 8C38 1 176-3 211 4q9 4-3 7C138 7 49 11 5 14Q-3 14 2 8"/></svg></span></h1>
+    <p>前 20 题按实际经历选，追问可以跳过。<br>最后 8 题读代码、看记录，量力选做。全程不打分。</p>
+    <div class="meta">
+      <span><svg class="ic" aria-hidden="true"><use href="#i-sheet"/></svg>20 道自评</span>
+      <span><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg>8 道选做</span>
+      <span><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>随时可导出</span>
+    </div>
+  </div>
+  <svg class="hero-art" viewBox="0 0 372 214" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="shell" x1="0" y1="0" x2=".35" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff"/><stop offset=".74" stop-color="#fbfcff"/><stop offset="1" stop-color="#d6ddff"/></linearGradient>
+      <linearGradient id="case" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#858bff"/><stop offset="1" stop-color="#5856dc"/></linearGradient>
+      <path id="shine" d="M0-12C1.5-4 4-1.5 12 0 4 1.5 1.5 4 0 12-1.5 4-4 1.5-12 0-4-1.5-1.5-4 0-12Z"/>
+    </defs>
+    <path d="M44 137C16 117 76 51 177 46S363 110 313 168c-30 38-205 49-269-31" fill="#d2d9ff" opacity=".72"/>
+    <ellipse cx="183" cy="188" rx="128" ry="10" fill="#babff1" opacity=".7"/>
+    <g stroke="#252d61" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="translate(36 43) rotate(-12 35 24)">
+        <path fill="#fff" d="M14 1h41q12 0 12 12v18q0 12-12 12h-8l-1 12-14-12H14Q2 43 2 31V13Q2 1 14 1Z"/>
+        <path d="m22 15-7 7 7 7m22-14 7 7-7 7m-8-17-6 20" stroke="#5256dc" stroke-width="4"/>
+      </g>
+      <path d="m171 122-16 32q-9 23 6 28l72 2q17-5 7-29l-15-32" fill="#fff"/>
+      <rect x="182" y="117" width="36" height="25" rx="11" fill="#5c5fe2"/>
+      <g transform="rotate(7 202 84)">
+        <path d="M205 44V24" stroke-width="4"/>
+        <circle cx="205" cy="21" r="8" fill="#ffd25e"/>
+        <path d="M202 18l1-1" stroke="#fff8cc" stroke-width="3"/>
+        <rect x="123" y="72" width="24" height="38" rx="11" fill="#6e73f1"/>
+        <rect x="249" y="72" width="23" height="38" rx="11" fill="#6e73f1"/>
+        <path d="M137 78c0-27 20-40 54-40h15c36 0 53 15 53 45v11c0 29-23 39-59 39h-7c-38 0-56-10-56-40Z" fill="url(#shell)"/>
+        <path d="M151 86c0-19 13-26 36-26h16c23 0 34 10 34 27v4q0 23-37 23h-14q-35 0-35-24Z" fill="#26305f"/>
+        <path d="M157 78q7-14 29-13h16" stroke="#505993"/>
+        <path d="M174 82v9m40-9v9" stroke="#fff" stroke-width="7.5"/>
+        <path d="M188 94q6 7 12 0" stroke="#fff" stroke-width="3"/>
+        <path d="M164 97h5m50 0h5" stroke="#ffa998" stroke-width="3.5"/>
+      </g>
+      <path d="M234 138q16 1 36-22l16 12q-17 35-44 40l-12-8Z" fill="url(#shell)"/>
+      <path d="M261 125l12-15 16 11-9 17Z" fill="#6469e9"/>
+      <g transform="translate(269 99) rotate(21 16 8)">
+        <path d="M1 21c-6-3-17-15-13-20 3-4 8-2 12 2l-2-17q0-7 5-7t6 7l1 9 1-15q1-6 6-5t4 9v11l3-10q2-7 7-5 4 2 2 10l-2 10q7-10 11-6 3 2-2 12-3 17-15 21l-4 3H7Z" fill="url(#shell)"/>
+        <path d="M0 3q13-3 16 7" stroke-width="2.3"/>
+      </g>
+      <path d="M148 154q-25-7-37 7c-10 12-2 22 4 23h36Z" fill="#fff"/>
+      <path d="M215 182h57q6 0 6 4t-6 5h-94Z" fill="#bec8ff"/>
+      <path d="M85 123q-2-8 7-8h111q7 0 9 7l19 68H110q-7 0-9-7Z" fill="#c8caff"/>
+      <path d="M78 124q-2-9 7-9h111q7 0 9 7l19 68H103q-7 0-9-7Z" fill="url(#case)"/>
+      <path d="M88 121h107" stroke="#b6bcff" stroke-width="2"/>
+      <use href="#shine" fill="#fff" stroke="#fff" transform="translate(150 152) skewX(14) scale(.97)"/>
+      <path d="M65 191h232M307 191h10" stroke-width="2.8"/>
+      <use href="#shine" fill="#ffce56" transform="translate(305 46) scale(1.2)" stroke-width="2"/>
+      <use href="#shine" fill="#ffce56" transform="translate(46 145) scale(.87)" stroke-width="2.6"/>
+      <path d="m326 85 9-10m-4 20 14-1m-221-56-4-9" stroke-width="3.5" stroke="#626ade"/>
+      <circle cx="320" cy="150" r="4.5" fill="#fff" stroke="#7e83e4" stroke-width="2.4"/>
+    </g>
+  </svg>
+</header>
+<noscript>请用支持 JavaScript 的浏览器打开这个 HTML 文件，即可点选和汇总。</noscript>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="panel">
+      <div class="progress">
+        <div class="progress-top">自评进度<span class="digits"><b id="count">0</b> / <span class="total">20</span></span></div>
+        <p id="followCount">20 道自评，补充项选填</p><div class="meter" role="progressbar" aria-label="自评已填题数" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><div class="fill"></div></div>
+      </div>
+      <nav class="navs" aria-label="调查目录"></nav>
+      <div class="report-link">
+        <button class="jumpReport" type="button"><svg class="ic" aria-hidden="true"><use href="#i-sheet"/></svg>答案与导出<svg class="ic tail" aria-hidden="true"><use href="#i-down"/></svg></button>
+      </div>
+    </div>
+    <button class="text-btn openNav openAllNav">按题号跳转<svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></button>
+    <p class="side-note saveNote"></p>
+  </aside>
+  <main>
+    <div class="mobile-panel">
+      <button class="mobnav" id="openNav" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span id="mobileSection">Python 基础</span></button>
+      <div class="mprogress"><div class="meter" aria-hidden="true"><div class="fill"></div></div><span class="digits"><b id="mobileCount">0</b> / <span class="total">20</span></span></div>
+      <button class="moblink jumpReport">答案与导出<svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button>
+    </div>
+    <div id="questions"></div>
+    <section id="summary" class="summary" tabindex="-1" aria-labelledby="summary-title">
+      <div class="summaryHead"><h2 class="section-title" id="summary-title"><svg class="ic" aria-hidden="true"><use href="#i-sheet"/></svg>答案汇总</h2><span id="summaryCount">已选 0 题</span></div>
+      <p class="hint" id="summaryHint">选一项就会在这里显示，随时可以复制或导出。</p>
+      <div id="report" hidden>
+        <div class="summary-actions">
+          <button class="btn light" id="copyText"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>复制答案</button>
+          <button class="btn light" id="exportTxt"><svg class="ic" aria-hidden="true"><use href="#i-text"/></svg>导出 TXT</button>
+          <button class="btn" id="capture"><svg class="ic" aria-hidden="true"><use href="#i-shot"/></svg>截图模式</button>
+          <button class="btn" id="download"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>保存汇总长图</button>
+        </div>
+        <div id="copyNote" role="status" aria-live="polite" hidden></div>
+        <div id="manualCopy" hidden>
+          <label for="fallbackText">浏览器未能自动复制。请长按或全选下方文字复制。</label>
+          <textarea id="fallbackText" rows="7" readonly spellcheck="false"></textarea>
+        </div>
+        <div class="answer-list" id="answerList"></div>
+      </div>
+      <details id="unfinished">
+        <summary id="lack"></summary>
+        <div id="missing" aria-label="点题号跳到未填完的题目"></div>
+      </details>
+    </section>
+<div class="action-footer">
+      <button class="text-btn" id="reset"><svg class="ic" aria-hidden="true"><use href="#i-restore"/></svg>清空重填</button>
+      <span class="footer-note saveNote"></span>
+      <button class="text-btn" id="backTop">回到顶部<svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></button>
+    </div>
+  </main>
+</div>
+</div>
+<dialog id="navDialog" aria-labelledby="navTitle">
+  <h2 id="navTitle" class="section-title">题目目录<button class="text-btn" id="closeNav" aria-label="关闭目录"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></h2>
+  <p class="menuHint">点题号直接跳转。浅紫色表示已填，带字母的是追问。第 21–28 题选做。</p>
+  <div id="menu"></div>
+  <div class="jump"><button class="btn light jumpReport">答案与导出<svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button></div>
+</dialog>
+<dialog id="confirmDialog" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle">要清空这次填写的内容吗？</h2>
+  <p>已选的答案和本机暂存的进度都会清空，清空后无法恢复。</p>
+  <div class="buttons"><button id="cancelReset" class="btn" autofocus>保留答案</button><button id="confirmReset" class="btn primary">清空重填</button></div>
+</dialog>
+<dialog id="viewer" aria-label="答案汇总截图模式">
+  <div class="viewer-bar">
+    <button id="closeView" class="text-btn"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>退出截图</button>
+    <div id="flip"><button id="prevSheet" aria-label="上一张"><svg class="ic" aria-hidden="true"><use href="#i-prev"/></svg></button><output id="pageCount"></output><button id="nextSheet" aria-label="下一张"><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button></div>
+  </div>
+  <div id="sheetArea"><img alt="我的学前调查答案汇总" id="sheet"></div>
+  <div class="viewer-bar"><span id="viewHint" aria-live="polite"></span><button id="saveView" class="btn primary"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>保存汇总长图</button></div>
+</dialog>
+<span role="status" aria-live="polite" class="visually-hidden" id="status"></span>
+<script>
+'use strict';
+// 每个选项都包含问卷用语和便于截图的简写。第三项为 1 时与本题其余选项互斥。
+const sections=[
+  ['Python 基础','code'],['开发实践','terminal'],['AI 使用经验','star'],['Agent 开发','bot'],['学习习惯','book'],
+  ['代码与接口','code'],['Agent 判断','bot']
+];
+const concepts=[
+  ['大语言模型','LLM','大模型'],['提示词','Prompt','提示词'],['应用程序接口','API','API'],
+  ['JSON 数据格式','','JSON'],['智能体','Agent','Agent'],['工具调用','Function Calling','工具调用']
+];
+const levels=['没听过','听说过','能解释','跟着做过','独立用过'];
+const mainQs=[
+  {id:'1',title:'你会写哪些 Python 代码？',label:'能独立写',hint:'选出现在不看例子也能自己写的部分。',options:[
+    ['给变量赋值，用 print 输出结果','变量和输出'],
+    ['用 if / else 判断条件','条件判断'],
+    ['用 for 或 while 重复做一件事','循环'],
+    ['用列表或字典存取数据','列表或字典'],
+    ['写带参数和返回值的函数','函数传参与返回'],
+    ['读取文件，把结果写进文件','文件读写'],
+    ['写一个类，再创建它的实例','类和实例'],
+    ['这些我暂时都需要看例子','都需要参考示例',1]
+  ]},
+  {id:'2',title:'以前用 Python 做过哪些东西？',label:'做过的程序',hint:'课上练习、跟着教程做的、和 AI 一起完成的都算。',options:[
+    ['算平均分、做单位换算之类的小程序','计算小程序'],
+    ['猜数字、答题之类的小游戏','小游戏'],
+    ['按条件整理名单或统计成绩','名单或成绩统计'],
+    ['处理 Excel、CSV 表格或画图表','表格或图表'],
+    ['批量改文件名、整理文件夹','批量整理文件'],
+    ['从网页或接口获取数据','联网取数'],
+    ['做过上面没列到的程序','其他程序'],
+    ['暂时没有，或已经记不清了','没做过或记不清',1]
+  ]},
+  {id:'3',title:'读别人的代码时，你能独立做哪些事？',label:'阅读与修改',hint:'假设有一段统计成绩的代码。你可以查资料，先不请别人或 AI 代写。',options:[
+    ['找到输入数据和输出结果的位置','找出输入输出'],
+    ['把原来的成绩换成另一组数据','替换输入数据'],
+    ['把及格线从 60 分改成 70 分','修改阈值'],
+    ['看懂某个函数在程序里起什么作用','读懂函数用途'],
+    ['增加一项统计，比如最高分','增加统计项'],
+    ['把重复的计算整理成一个函数','抽出重复逻辑'],
+    ['换几组数据，检查修改后算得对不对','换数据验证'],
+    ['这些我都需要有人带着做','都需要带着做',1]
+  ]},
+  {id:'4',title:'写完一个小程序，你试过哪些方法检查它？',label:'验证程序',hint:'比如写了个算平均分的程序，回想你实际做过的检查。',options:[
+    ['看能不能运行，有没有报错','看运行和报错'],
+    ['手算一遍，对照程序的结果','手算核对'],
+    ['换几组数据，看看结果怎么变','换数据测试'],
+    ['试过只有一个分数，或刚好及格的情况','测边界情况'],
+    ['故意输入空值或文字，观察会发生什么','测空值或异常输入'],
+    ['用 assert 或测试代码自动检查结果','自动测试'],
+    ['请别人或 AI 帮我检查','请人或 AI 检查'],
+    ['没专门检查过，或记不清了','没检查或记不清',1]
+  ]},
+  {id:'5',title:'你在哪些地方写过或运行过 Python？',label:'编程环境',short:true,options:[
+    ['IDLE / 交互窗口','IDLE 或交互窗口'],
+    ['PyCharm','PyCharm'],
+    ['VS Code','VS Code'],
+    ['Jupyter / Colab','Jupyter 或 Colab'],
+    ['学校的在线平台','校内在线平台'],
+    ['终端 / 命令行','终端'],
+    ['其他编程环境','其他环境'],
+    ['没用过或记不清','没用过或记不清',1]
+  ]},
+  {id:'6',title:'为了让一段代码跑起来，你亲手做过哪些准备？',label:'环境操作',hint:'跟着提示一步步操作也算。',options:[
+    ['在自己的电脑上安装 Python','安装 Python'],
+    ['在终端里切换到代码所在的文件夹','终端切目录'],
+    ['用命令运行一个 .py 文件','命令运行脚本'],
+    ['用 pip 或 conda 安装第三方库','安装第三方库'],
+    ['给项目单独建一个虚拟环境','建虚拟环境'],
+    ['用 Git 下载或更新项目代码','使用 Git'],
+    ['配置环境变量，比如设置 API Key','配环境变量'],
+    ['这些准备我都没有自己做过','未亲手配置',1]
+  ]},
+  {id:'7',title:'拿到一份数据，你用 Python 做过哪些处理？',label:'数据处理',hint:'想想课程作业里的一份成绩单、一个文件或者一段接口返回的数据。',options:[
+    ['从文本或表格里读出数据','读文本或表格'],
+    ['按条件筛出几行，比如不及格的同学','条件筛选'],
+    ['把一组数据排序、去重或分组','排序、去重或分组'],
+    ['把文字形式的数字转成能计算的数值','转换数据类型'],
+    ['检查空值，或补上缺失的数据','处理缺失值'],
+    ['从多层列表或字典里一层层取值','读取嵌套数据'],
+    ['把处理结果保存成 CSV 或 JSON 文件','保存 CSV 或 JSON'],
+    ['还没自己做过这些','未做过',1]
+  ]},
+  {id:'8',title:'用程序和网站或其他服务交换数据时，你做过哪些操作？',label:'数据与接口',options:[
+    ['看过接口文档，找要传的参数','读接口文档'],
+    ['在浏览器或调试工具里试过接口','试调接口'],
+    ['用 Python 发请求获取数据','发请求取数'],
+    ['读过 JSON 里的某个字段','读取 JSON 字段'],
+    ['发请求时带上密钥或访问令牌','使用密钥或令牌'],
+    ['向接口提交一段文字或一份数据','向接口提交数据'],
+    ['根据返回的状态码或提示排查错误','排查接口错误'],
+    ['还没做过这些操作','未做过',1]
+  ]},
+  {id:'9',title:'你用过哪些 AI 助手？',label:'用过的 AI',short:true,options:[
+    ['豆包','豆包'],['DeepSeek','DeepSeek'],['千问','千问'],['Kimi','Kimi'],
+    ['ChatGPT','ChatGPT'],['Gemini','Gemini'],['Claude','Claude'],['腾讯元宝','腾讯元宝'],
+    ['其他 AI 助手','其他助手'],['还没用过','未用过',1]
+  ]},
+  {id:'10',title:'除了编程，你平时还会找 AI 帮忙做哪些事？',label:'日常用途',options:[
+    ['解释上课没听懂的知识点','解释知识点'],
+    ['查资料或比较不同来源的说法','查资料或比较来源'],
+    ['写作、改稿或翻译','写作或翻译'],
+    ['总结文章、课件或会议记录','总结资料'],
+    ['分析数据或处理表格','数据处理'],
+    ['生成图片、音频或视频','生成图像或音视频'],
+    ['用来做其他事情','其他用途'],
+    ['没有这些用途','无其他用途',1]
+  ]},
+  {id:'11',title:'在写代码这件事上，你是怎么用 AI 的？',label:'AI 编程',options:[
+    ['问语法，或让它解释一段现成代码','问语法或读代码'],
+    ['说出需求，让它生成代码再复制运行','生成后复制运行'],
+    ['把报错发给 AI，请它帮忙定位问题','让 AI 查报错'],
+    ['让它给提示，再自己动手修改','看提示自己改'],
+    ['在编辑器里用 AI 自动补全代码','编辑器补全'],
+    ['让 AI 直接修改项目里的文件','让 AI 改项目文件'],
+    ['让 AI 运行程序或测试，再看结果','让 AI 运行或测试'],
+    ['没用 AI 辅助过编程','未用 AI 编程',1]
+  ]},
+  {id:'12',title:'你在哪些工具里用过 AI 辅助编程？',label:'编程助手',hint:'包括跟着教程用过的工具。只在对话框里问过代码，也可以选。',short:true,options:[
+    ['普通 AI 聊天窗口','聊天窗口'],['Cursor','Cursor'],
+    ['Trae','Trae'],['GitHub Copilot','GitHub Copilot'],
+    ['Codex','Codex'],['Claude Code','Claude Code'],
+    ['通义灵码','通义灵码'],['其他编程助手','其他编程助手'],
+    ['忘了名称','用过，名称忘了'],['没用过','未用过',1]
+  ]},
+  {id:'13',title:'这些词，你有多熟悉？',label:'概念熟悉度',matrix:true,
+    hint:'每行选一项。第一次见到的词就选“没听过”。'},
+  {id:'14',title:'你用 AI 时，见过它实际完成哪些操作？',label:'见过的操作',hint:'比如你问它今天的天气，看到它先去搜索，再给出回答。',options:[
+    ['搜索网页，并给出能点开的来源','联网搜索并附来源'],
+    ['读我上传的文件，再回答问题','读上传文件'],
+    ['运行一段代码，展示结果或图表','运行代码'],
+    ['分几步查找资料，整理成报告','多步查资料'],
+    ['根据新查到的信息，再查一次','按结果继续查'],
+    ['在日历里创建日程，或设置提醒','建日程或提醒'],
+    ['在浏览器里替我点击或填写表单','操作网页'],
+    ['没见过，或没留意过这些过程','没见过或没留意',1]
+  ]},
+  {id:'15',title:'除了在聊天窗口里提问，你还在哪里用过大模型？',label:'模型使用',hint:'这里问的是你亲手试过的方式，哪怕只跑通过一次。',options:[
+    ['在扣子、Dify 等平台搭建过助手','在平台搭建助手'],
+    ['在模型平台的在线调试页发过请求','在线调试页'],
+    ['用接口调试工具发过请求','接口调试工具'],
+    ['跑通过 Python 调用模型的示例','运行 Python 示例'],
+    ['自己写过调用模型的代码','自己写调用代码'],
+    ['在自己的电脑上运行过本地模型','运行本地模型'],
+    ['把模型接到一个已有的小程序里','接入已有程序'],
+    ['以上方式都没试过','以上均未尝试',1]
+  ]},
+  {id:'16',title:'做 AI 助手时，你亲手尝试过哪些功能？',label:'助手开发',hint:'只看过介绍、还没动手也没关系。跟着教程亲手试过就可以选。',options:[
+    ['写过一段固定提示词，反复调整效果','调试提示词'],
+    ['把几个处理步骤连成一个固定流程','搭建固定流程'],
+    ['给助手接入自己的文档，让它据此回答','接入文档'],
+    ['要求模型按固定格式返回数据','规定返回格式'],
+    ['给助手接入搜索、天气等现成插件','接入现成插件'],
+    ['把自己写的函数提供给模型调用','接入自写函数'],
+    ['把工具结果传回模型，让它决定下一步','回传结果再决策'],
+    ['还没动手试过这些','未动手尝试',1]
+  ]},
+  {id:'17',title:'回想上次碰到陌生的编程任务，你是怎么开始的？',label:'接到新任务',hint:'比如老师布置了一个你之前没做过的小程序。选当时实际做过的事。',options:[
+    ['先弄清楚最后要交出什么','确认交付要求'],
+    ['搜相似的例子或视频','搜索例子或视频'],
+    ['看官方文档或课件','看文档或课件'],
+    ['请同学或老师先演示一遍','请人演示'],
+    ['问 AI 需要先学什么、分几步做','让 AI 拆步骤'],
+    ['让 AI 先给一份能运行的完整代码','让 AI 给完整代码'],
+    ['先写几行，看看最小的一步能不能跑','先做小实验'],
+    ['还没遇到过，或记不清了','没遇过或记不清',1]
+  ]},
+  {id:'18',title:'上次程序报错，你看不懂提示时，做了哪些事？',label:'遇到报错',options:[
+    ['重新运行一次，或重启编程工具','重跑或重启'],
+    ['看报错指向哪个文件、哪一行','定位报错行'],
+    ['复制错误信息去搜索','搜索报错'],
+    ['把相关代码和报错交给 AI 看','请 AI 排查'],
+    ['打印变量，看看中间结果','打印中间值'],
+    ['改一个地方就运行一次，观察变化','逐项修改验证'],
+    ['找同学或老师一起排查','请人排查'],
+    ['还没遇到过，或记不清了','没遇过或记不清',1]
+  ]},
+  {id:'19',title:'如果今天开始动手，你手边有哪些条件？',label:'练习条件',hint:'按现在能用的情况选就行。后续练习会考虑这些条件，不用提供账号或密钥。',options:[
+    ['有一台能用来做练习的电脑','有可用电脑'],
+    ['电脑上已经能运行 Python','本机可运行 Python'],
+    ['能自己安装软件或第三方库','可自行安装软件或库'],
+    ['有可以运行 Python 的在线环境','有在线 Python 环境'],
+    ['能使用至少一种 AI 对话工具','可用 AI 对话工具'],
+    ['有能用于练习的大模型 API 额度','有模型 API 额度'],
+    ['有些软件或网站在我的环境里用不了','有环境限制'],
+    ['还不确定，想先跟着做一次准备','需要先确认环境',1]
+  ]},
+  {id:'20',title:'接下来学 Agent 开发，你希望怎么学？',label:'学习偏好',hint:'可以选几种喜欢的方式。后面的练习会参考你的选择来安排。',options:[
+    ['先看一个能用的小助手，了解它能做什么','先体验成品'],
+    ['看短视频，跟着一步步操作','跟短视频操作'],
+    ['看带图的文字步骤，按自己的节奏做','看图文步骤'],
+    ['先听人讲明白原理，再动手','先听原理'],
+    ['拿到能运行的代码，边改边看变化','修改示例代码'],
+    ['拿到一个小任务，自己找资料试','自主探索'],
+    ['有人陪着做，卡住了可以随时问','有人带练'],
+    ['还不确定，想先试试看','先试试看',1]
+  ]}
+];
+
+const practiceSet=[
+  {"id":"21","label":"函数返回值","title":"运行这段 Python 脚本后，哪些说法成立？","hint":"假设这个 .py 文件运行一次。直接读代码判断即可。","snippet":"def seats(n):\n    if n == 0:\n        print(\"已满\")\n    else:\n        return n\n\nx = seats(0)\ny = seats(2)","claims":["终端只显示一行“已满”","x 保存的是字符串 \"已满\"","表达式 y + 1 的结果是 3","表达式 x == 0 的结果是 True"]},
+  {"id":"22","label":"JSON 与类型","title":"接口给了一个“0”，程序会怎么处理？","hint":"程序按下面的方式读取剩余座位数。执行完最后一行，哪些判断成立？","snippet":"import json\n\nraw = '[{\"free\":\"0\"}]'\nrows = json.loads(raw)\nn = rows[0][\"free\"]","claims":["rows 是一个 Python 字典","n + \"1\" 会得到字符串 \"01\"","bool(n) 的结果是 True","把 n 转成整数后，bool(int(n)) 的结果是 False"]},
+  {"id":"23","label":"请求与结果","title":"两个请求都返回了 200，能得出哪些结论？","hint":"查询可预约的自习室。接口约定，ok 为 true 时，rooms 列出该时段全部可预约的房间。ok 为 false 表示查询失败。","rows":[["甲 · HTTP 200","{\"ok\": true, \"rooms\": []}"],["乙 · HTTP 200","{\"ok\": false, \"rooms\": [],\n \"error\": \"缺少日期\"}"]],"mono":true,"claims":["甲可以回复“这个时段没有可预约的房间”","乙可以和甲共用同一句“没有可预约的房间”","只判断 rooms 是否为空，两次请求会进入同一分支","统计 HTTP 200 的次数，就能算出实际查成功的次数"]},
+  {"id":"24","label":"工具与参数","title":"这条工具调用符合用户的要求吗？","hint":"工具 find 只查空位，book 会直接预约。两个工具都接受整数 hour，按 24 小时制表示整点。","rows":[["用户","帮我看看今天下午 3 点有没有空位，先别订。"],["模型建议","book(hour=3)"],["当前状态","参数类型检查通过，程序尚未执行工具。"]],"claims":["即使再检查 hour 是否在 0 到 23 之间，数值 3 也会通过","日志中出现了 book，就可以确认座位已订好","把 hour 改成 15，保留 book，就符合用户的要求","换成 find(hour=15) 才符合这次请求"]},
+  {"id":"25","label":"对话上下文","title":"用户说“那西区呢”，模型能接上哪些信息？","hint":"模型每次只读取本轮请求。应用在本地保存完整记录，发给模型的只有下面的摘要和新消息。","rows":[["本地原话","帮我查周六下午 3 点东区的两人自习室。"],["发出的摘要","正在查周六东区的两人自习室。"],["新消息","那西区呢？"]],"claims":["从本轮请求能判断用户接下来想查西区","摘要里保留了人数和星期几","沿用上一轮的 API Key，就能让模型读到本地原话里的时间","在摘要里补上“下午 3 点”，就能补齐漏掉的时间信息"]},
+  {"id":"26","label":"工具结果配对","title":"两个查询并行执行，返回顺序变了怎么办？","hint":"两条工具调用并行执行。每条结果都带有对应的调用编号。下面是按发生时间排列的记录。","rows":[["发出 · t1","查询东区空位"],["发出 · t2","查询西区空位"],["返回 · t2","空位数为 0"],["返回 · t1","空位数为 3"]],"claims":["刚收到 t2 的结果时，西区查询已经完成，东区还在等结果","等两条都返回后，按到达顺序依次配给东区、西区，就能正确配对","按调用编号配对，东区有 3 个空位，西区没有空位","这些返回值能说明查到的空位数，但不能证明已经替用户留了座位"]},
+  {"id":"27","label":"检索与证据","title":"回答附了引用，这两段资料能支持它吗？","hint":"同学问“A 馆周日晚上 8 点半还能进去吗？”助手只检索到下面两段资料。根据现有内容，哪些判断成立？","rows":[["片段 1","A 馆周一至周五开放至 22:00。"],["片段 2","B 馆周日开放时间为 08:00 至 21:00。"],["助手回复","可以，A 馆周日开放至 21:00。依据是片段 2。"]],"claims":["片段 1 没提周日，可以据此判断 A 馆周日闭馆","如果系统只检查“引用里有没有 21:00”，这条回答会通过检查","可以断定整套资料里都没有 A 馆周日的开放时间","需要继续查找同时适用于 A 馆和周日的规定"]},
+  {"id":"28","label":"超时与重试","title":"预约请求超时后，哪些判断成立？","hint":"用户只想订一个座位。服务按请求编号去重，同一编号、相同内容重复提交，最多生成一笔订单。不同编号会被当成不同请求。","rows":[["首次提交","编号 R17，东区，周六 15 点，1 个座位。"],["等待结果","客户端等了 5 秒后超时，没收到回执。"],["可用操作","可以按请求编号查询订单状态，也可以重新提交。"]],"claims":["服务端可能已经订好，只是回执没有及时到达","把编号改成 R18 再提交，比沿用 R17 更能避免重复下单","可以先查 R17 的状态，需要重试时沿用 R17 和原来的内容","服务会按编号去重，因此客户端不再需要限制重试次数"]}
+];
+const levelsOfCertainty=['有把握','有点犹豫','主要靠猜'];
+const unknown='暂时判断不了';
+const letterFor=i=>String.fromCharCode(65+i);
+const escapeText=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+function pythonText(script){
+  return script.split(/("[^"\n]*"|'[^'\n]*'|\b(?:def|if|else|return|print|import)\b|\b\d+\b)/g).map((part,i)=>{
+    if(i%2===0)return escapeText(part);
+    const style=/^["']/.test(part)?'str':/^\d/.test(part)?'num':'kw';
+    return '<span class="py-'+style+'">'+escapeText(part)+'</span>';
+  }).join('');
+}
+function showCase(q){
+  if(q.snippet)return '<pre class="sample-code" id="case'+q.id+'"><code>'+pythonText(q.snippet)+'</code></pre>';
+  return '<dl class="case-lines'+(q.mono?' literal':'')+'" id="case'+q.id+'">'+q.rows.map(([k,v])=>
+    '<div><dt>'+escapeText(k)+'</dt><dd>'+escapeText(v)+'</dd></div>').join('')+'</dl>';
+}
+const coreCount=mainQs.length;
+const advancedFrom=coreCount/4;
+const practiceQs=practiceSet.map(item=>({
+  ...item,advanced:true,
+  options:[...item.claims.map((claim,i)=>[letterFor(i)+'. '+claim,letterFor(i)]),[unknown,unknown,1]]
+}));
+mainQs.push(...practiceQs);
+let certainty={};
+const hasJudgment=q=>q.advanced&&answer(q).some(i=>!q.options[i][2]);
+const confidence=q=>hasJudgment(q)?(levelsOfCertainty[certainty[q.id]]||'未标注'):'';
+function confidenceControl(q){
+  const n=q.id;
+  return '<div id="confidence'+n+'" class="certainty" role="group" aria-labelledby="confidenceLabel'+n+'" hidden>'+
+    '<span class="prompt" id="confidenceLabel'+n+'">这道题你有多大把握？<small>选填</small></span>'+
+    '<div class="cert-buttons">'+levelsOfCertainty.map((s,k)=>
+      '<button type="button" aria-pressed="false" data-cert="'+k+'">'+s+'</button>').join('')+'</div></div>';
+}
+function paintConfidence(q){
+  const control=byId('confidence'+q.id);
+  control.hidden=!hasJudgment(q);
+  all('[data-cert]',control).forEach((btn,i)=>btn.setAttribute('aria-pressed',String(certainty[q.id]===i)));
+}
+function renderChoiceResult(q,items){
+  const note=confidence(q);
+  return '<button class="answer-row advanced-response" data-to="'+q.id+'"><span class="response-line">'+
+    '<strong>'+items.map(it=>it.short).join('、')+'</strong>'+
+    (note?'<span class="sure">'+note+'</span>':'')+'</span>'+
+    (hasJudgment(q)?items.map(it=>'<span class="chosen-detail">'+escapeText(it.full)+'</span>').join(''):'')+'</button>';
+}
+
+// 用主选项的唯一短名绑定追问。短名也是汇总中说明补充回答来源的文字。
+const followSpec={
+  1:[
+    ['函数传参与返回','写一个查询自习室空位的函数，你能独立完成哪几步？','能独立写','传入教室名|按名字查空位数|返回空位数|区分满座和查无此室|换教室名测试','还需要看例子']
+  ],
+  2:[
+    ['计算小程序','这个小程序里，哪几步是你写的？','自己写过','读入数字|把输入转成数值|求和算平均分|按比例换算|处理空输入','主要照着示例做'],
+    ['小游戏','哪些游戏规则是你自己写的？','自己写过','生成随机数或题目|提示猜大了或猜小了|判断答题对错|记录得分|限制重试次数','主要照着示例做'],
+    ['名单或成绩统计','你给名单或成绩表写过哪些处理规则？','自己写过','按学号去重|筛出不及格的同学|按班级算平均分|按分数排名','主要照着示例做'],
+    ['表格或图表','处理表格时，你能独立做哪几步？','能独立做','读指定的行或列|补齐缺失数据|画图并标注坐标|保存处理后的表格','需要别人带着做'],
+    ['批量整理文件','一次改很多文件时，哪些处理是你自己写的？','自己写过','按后缀挑文件|拼出新文件名|预览改名前后对照|处理重名|按类型分文件夹','主要照着示例做'],
+    ['联网取数','获取数据时，你自己做过哪几步？','亲手做过','发送请求|从网页中提取内容|从 JSON 取字段|翻页取数|保存抓到的数据','主要使用现成脚本'],
+    ['其他程序','回想那个程序，你自己负责了哪些部分？','独立完成','确定输入和输出|把任务拆成步骤|写核心逻辑|设计测试数据|排查运行问题','主要照着示例做']
+  ],
+  6:[
+    ['终端切目录','你怎么在终端里找到项目文件夹？','用过的方法','查看当前路径|列出文件夹|用相对路径进入|粘贴完整路径|处理路径里的空格','只照着给定命令做'],
+    ['命令运行脚本','运行脚本的命令里，你改过哪些部分？','自己改过','Python 解释器|脚本路径|传给脚本的参数|输出保存位置','只运行过原命令'],
+    ['安装第三方库','装库时，你还做过哪些操作？','安装经验','指定库的版本|照依赖清单批量装|检查是否装成功|解决装完仍不能导入的问题','只照着安装命令做'],
+    ['建虚拟环境','建好虚拟环境以后，你自己做过哪些设置？','建好环境后','激活环境|在里面装库|让编辑器使用这个环境|确认脚本用了哪个 Python','建好后还没自己设置过'],
+    ['使用 Git','你自己用过哪些 Git 操作？','实际操作','克隆项目|拉取更新|查看本地改动|切换分支|提交改动','只跟着演示操作过'],
+    ['配环境变量','设置环境变量后，你怎么确认程序能读到它？','验证方式','在终端检查是否存在|用 Python 读取|重启编辑器后再试|运行依赖这个变量的功能','没有单独检查']
+  ],
+  8:[
+    ['试调接口','试接口时，你改过请求里的哪些内容？','调试时改过','请求地址|GET 或 POST|网址里的查询参数|请求头|发送的数据','只打开过现成链接或示例'],
+    ['发请求取数','请求数据时，哪几步是你自己写的？','自己写过','拼查询参数|发送请求|检查状态码|读取返回的 JSON|处理超时','只运行过现成代码'],
+    ['使用密钥或令牌','接口要求身份验证时，你亲手处理过什么？','凭证处理','从环境变量取密钥|按文档放入请求头|更新过期令牌|排查权限报错','别人已经配好'],
+    ['向接口提交数据','你往接口里发过哪些形式的数据？','提交过','普通文本|JSON 对象|表单字段|上传的文件','记不清了'],
+    ['排查接口错误','上次接口请求失败，你根据什么找到了问题？','排错线索','状态码|返回的错误说明|实际发出的参数|接口文档里的示例|调用次数和额度','查过，但还没定位到']
+  ],
+  11:[
+    ['生成后复制运行','跑通 AI 写的代码后，你还做了什么？','运行之后','自己读关键逻辑|让 AI 解释某一行|换输入核对结果|自己改一段再跑','能跑就结束了'],
+    ['看提示自己改','AI 给了提示以后，哪些修改是你自己完成的？','根据提示做了','定位要改的行|把思路写成代码|调整判断条件|用原输入复测','主要跟着示范改'],
+    ['编辑器补全','你通常怎么处理自动补全的代码？','处理补全','直接接受|读过再接受|只留需要的几行|接受后改变量或逻辑|运行后再决定','记不清了'],
+    ['让 AI 改项目文件','AI 直接改了文件以后，你会检查哪些地方？','修改后检查','它改了哪些文件|每处改动的内容|改后能否运行|原有功能有没有受影响','没有专门检查'],
+    ['让 AI 运行或测试','AI 跑完程序或测试，你亲自看过哪些结果？','亲自看过','终端输出|报错位置|失败的测试用例|预期和实际的差异|修改后的复测结果','只看它总结的结论']
+  ],
+  12:['Cursor','Trae','GitHub Copilot','Codex','Claude Code','通义灵码','其他编程助手','用过，名称忘了'].map((tool,i)=>[
+    tool, (i<6?'用 '+tool+' 时，':i===6?'用其他编程助手时，':'回想那个忘了名字的助手，')+'你让它做过哪些事？',
+    '用来做过','解释代码|补全代码|查项目文件|直接改文件|执行命令或测试|根据报错继续改','记不清具体用法'
+  ]),
+  14:[
+    ['联网搜索并附来源','AI 给出搜索结果后，你点开来源核对过什么？','核对过','原文有没有这句话|数据和日期|来源是谁|多个网页说法是否一致','没点开过来源'],
+    ['读上传文件','你怎么核对 AI 的回答和文件原文？','核对方式','找原文片段|比对页码|抽查表格数字|用已知答案提问','没有核对过'],
+    ['运行代码','AI 展示运行结果时，你还能看到什么？','亲眼见过','实际执行的代码|运行进度|输出或报错|生成的图表或文件','只看到文字结论'],
+    ['多步查资料','从查资料到生成报告，你看到过哪些中间步骤？','观察到','拆分子问题|分次搜索|打开多个来源|对照来源整理结论','只看到最后的报告'],
+    ['按结果继续查','第二次搜索和第一次的结果有什么关系？','再次搜索的原因','第一次没找到|还缺一个数据|发现说法冲突|根据新线索换关键词','不清楚它为什么又查'],
+    ['建日程或提醒','AI 说安排好了，你在哪里见到了这条日程或提醒？','确认位置','对话里的日程卡片|日历应用|提醒事项列表|到点收到的通知','只看到了它的回复'],
+    ['操作网页','你看到 AI 在网页上做了哪些事？','网页操作','打开指定页面|找到并点击控件|填写表单|提交前停下等确认|展示提交结果','没看清操作过程']
+  ],
+  15:[
+    ['在线调试页','你在调试页上改过哪些设置？','改过的设置','选择模型|设置助手角色|修改输入消息|限制回复长度|调随机性参数','只发送过平台示例'],
+    ['接口调试工具','给模型发请求时，你填过哪些内容？','请求内容','接口地址|认证信息|模型名称|对话消息列表|输出参数','只运行过导入的请求'],
+    ['运行 Python 示例','跑通 Python 示例以后，你自己改过哪一段？','修改示例','换模型|改提示词|只提取回复文字|带上上一轮对话|处理调用报错','只跑过原示例'],
+    ['自己写调用代码','从发送请求到收到回复，哪些代码你能自己写？','能独立写','创建调用客户端|组装对话消息|提取回复内容|逐段接收输出|处理请求失败','需要参照完整示例'],
+    ['运行本地模型','在本机运行模型时，你做过哪些操作？','本机操作','下载模型文件|启动模型|调整运行参数|用程序连接本地服务','只用过别人配好的环境'],
+    ['接入已有程序','接入模型时，你负责程序里的哪些环节？','负责的环节','获取用户输入|加入上下文|发起模型请求|把结果显示出来|保留历史消息|处理接口失败','主要由别人或 AI 接入']
+  ],
+  16:[
+    ['接入现成插件','接入插件时，你自己做了哪几步？','自己做过','选择要启用的插件|授权访问|设置调用条件|把用户输入传给插件|测试插件返回值','平台已经配好'],
+    ['接入自写函数','模型调用这个函数时，你负责哪几步？','亲手做过','说明函数用途|定义输入参数|读取模型给出的参数|执行对应函数|把结果传回模型','调用过程由框架或别人处理'],
+    ['回传结果再决策','工具返回结果后，你让助手怎么做？','实际处理','信息足够就回答|缺信息再查一次|查不到就追问用户|调用失败时重试|达到次数上限就停','后续步骤由框架或别人处理']
+  ],
+  18:[
+    ['重跑或重启','重跑程序后，你又试了什么？','重跑后','用同样输入重现问题|比较两次输出|检查运行环境|换组输入再试','重跑后没再查'],
+    ['定位报错行','找到报错的那一行后，你具体看了什么？','定位后检查','出错的表达式|变量值或类型|函数收到的参数|调用这个函数的代码','只找到了行号'],
+    ['搜索报错','搜到解决办法后，你怎么处理？','找到资料后','核对版本是否相同|直接照着改|只改相关部分|用原来的输入复测','没找到可用的办法'],
+    ['请 AI 排查','AI 分析了报错后，你怎么处理它给的建议？','采用建议时','直接替换代码|让它解释出错原因|按提示自己改|用出错的输入复测','没继续处理'],
+    ['打印中间值','为了定位错误，你打印过什么？','打印过','原始输入|变量类型|循环每一轮的值|函数的返回值','记不清了'],
+    ['逐项修改验证','每次运行后，你会对比哪些结果？','对比过','报错有没有变化|中间值有没有变化|结果是否符合预期|其他输入是否也正常','记不清了'],
+    ['请人排查','听完同学或老师的解释后，你自己做了什么？','求助之后','自己重新操作|复述报错原因|换数据验证|记下解决办法','没有再操作']
+  ]
+};
+const questions=mainQs.flatMap(parent=>{
+  const defs=followSpec[parent.id]||[];
+  const seen=new Set();
+  parent.children=defs.map(([label,title,aspect,choices,none],k)=>{
+    const trigger=parent.options.findIndex(opt=>opt[1]===label);
+    if(trigger<0||seen.has(trigger)||parent.options[trigger][2])throw Error('请核对选项 '+parent.id+' '+label);
+    seen.add(trigger);
+    return {
+      id:parent.id+String.fromCharCode(97+k),parent:parent.id,trigger,label,title,aspect,
+      options:[...choices.split('|').map(s=>[s,s]),[none,none,1]]
+    };
+  });
+  return [parent,...parent.children];
+});
+
+const byId=id=>document.getElementById(id);
+const all=(selector,base=document)=>Array.from(base.querySelectorAll(selector));
+const icon=name=>'<svg class="ic" aria-hidden="true"><use href="#i-'+name+'"/></svg>';
+const pad=n=>String(n).padStart(2,'0');
+const key='agent-learning-28-v6:'+location.pathname;
+const nav=byId('navDialog'), viewer=byId('viewer'), confirmBox=byId('confirmDialog');
+const app=byId('questions');
+const lookup=new Map(questions.map(q=>[q.id,q]));
+const number=q=>parseInt(q.id,10);
+const code=q=>pad(number(q))+(q.parent?q.id.slice(-1):'');
+const group=q=>Math.floor((number(q)-1)/4);
+const mainCount=coreCount;
+const folded=new Set();
+let state={},canStore=true;
+let path=[],missing=[],summaryRows=[];
+const answer=q=>state[q.id]||[];
+const done=q=>q.matrix?concepts.every((_,i)=>answer(q)[i]>=0):answer(q).length>0;
+const relevant=q=>!q.parent||(state[q.parent]||[]).includes(q.trigger);
+function rebuild(){
+  path=questions.filter(relevant);
+  for(const q of questions)if(!relevant(q)){delete state[q.id];folded.delete(q.id);}
+  missing=mainQs.filter(q=>!q.advanced&&!done(q));
+  for(const q of practiceQs)if(!hasJudgment(q))delete certainty[q.id];
+
+}
+function load(){
+  let saved;
+  try{saved=JSON.parse(localStorage.getItem(key));}catch(e){canStore=false;}
+  if(!saved||!saved.state)return;
+  for(const q of practiceQs){
+    const c=saved.certainty?.[q.id];
+    if(Number.isInteger(c)&&levelsOfCertainty[c])certainty[q.id]=c;
+  }
+  if(Array.isArray(saved.folded))saved.folded.forEach(id=>{if(lookup.get(id)?.parent)folded.add(id);});
+  for(const q of questions){
+    const stored=saved.state[q.id];
+    if(!Array.isArray(stored))continue;
+    if(q.matrix){
+      state[q.id]=concepts.map((_,i)=>Number.isInteger(stored[i])&&levels[stored[i]]?stored[i]:-1);
+    }else{
+      const selected=q.options.flatMap((_,i)=>stored.includes(i)?[i]:[]);
+      const none=selected.find(i=>q.options[i][2]);
+      state[q.id]=none===undefined?selected:[none];
+    }
+  }
+
+}
+function save(){
+  try{
+    const hasData=Object.values(state).some(a=>a.some(n=>n>=0));
+    if(hasData)localStorage.setItem(key,JSON.stringify({state,certainty,folded:[...folded]}));
+    else localStorage.removeItem(key);
+  }catch(e){canStore=false;}
+  all('.saveNote').forEach(el=>{el.innerHTML=icon('lock')+(canStore?'进度仅暂存在本机浏览器':'请在本页完成，进度不会保留');});
+}
+function modal(box){box.showModal();}
+
+function labelFor(q,j){
+  const opt=q.options[j];
+  const text=q.advanced&&!opt[2]?'<span class="opt-letter">'+letterFor(j)+'</span><span id="choice'+q.id+'-'+j+'">'+escapeText(q.claims[j])+'</span>':'<span id="choice'+q.id+'-'+j+'">'+escapeText(opt[0])+'</span>';
+  return '<label class="option'+(opt[2]?' exclusive':'')+'">'+
+    '<input type="checkbox" name="q'+q.id+'" value="'+j+'"><span class="box">'+icon('check')+'</span>'+
+    text+'</label>';
+}
+function detailFor(child,source){
+  const id=child.id;
+  return '<section class="question extraq" role="group" data-id="'+id+'" id="q'+id+'" aria-labelledby="'+source+' title'+id+'" hidden>'+
+    '<button class="fold" type="button" data-fold="'+id+'" aria-expanded="false" aria-controls="detail'+id+'">'+
+      '<span class="turn" aria-hidden="true"></span>'+
+      '<span class="fold-text"><span class="childTitle" id="title'+id+'">'+child.title+'</span><span class="compact-answer" hidden></span></span>'+
+      '<span class="noreply">选填</span></button>'+
+    '<div class="extra-choices" id="detail'+id+'" hidden>'+child.options.map((_,i)=>labelFor(child,i)).join('')+'</div></section>';
+}
+function optionFor(q,i){
+  const child=q.children.find(c=>c.trigger===i),label=labelFor(q,i);
+  if(!child)return '<div class="choice-unit" data-order="'+i+'">'+label+'</div>';
+  const source='choice'+q.id+'-'+i;
+  return '<div class="choice-unit linked" tabindex="-1" id="unit'+child.id+'" data-order="'+i+'" aria-labelledby="'+source+'">'+
+    '<div class="option-shell">'+label+'<button type="button" class="toggle" id="toggle'+child.id+'" data-fold="'+child.id+'" aria-expanded="false" aria-controls="detail'+child.id+'" hidden>'+icon('open')+'</button></div>'+
+    detailFor(child,source)+'</div>';
+}
+function makeQuestion(q){
+  const n=q.id;
+  const choices=q.matrix?'<div class="matrix">'+concepts.map((c,k)=>
+    '<div class="concept-row" role="radiogroup" aria-labelledby="concept'+k+'"><div class="concept" id="concept'+k+'">'+c[0]+(c[1]?'<em>'+c[1]+'</em>':'')+'</div>'+
+    levels.map((l,j)=>'<label class="level"><input type="radio" name="concept'+k+'" value="'+j+'"><span>'+l+'</span></label>').join('')+'</div>'
+  ).join('')+'</div>':
+    '<div class="choices'+(q.children.length?' branching':(q.short?' short':''))+'">'+q.options.map((_,i)=>optionFor(q,i)).join('')+'</div>';
+  const header='<div class="qhead"><span class="qno">'+code(q)+'</span><h2 id="title'+n+'">'+q.title+'</h2><span class="type">'+(q.matrix?'每行单选':'可多选')+'</span></div>';
+  const hints=q.hint?'<p class="hint" id="hint'+n+'">'+q.hint+'</p>':'';
+  return '<section tabindex="-1" class="question mainq'+(q.advanced?' practice':'')+'" data-id="'+n+'" id="q'+n+'" role="group" aria-labelledby="title'+n+'"'+(q.hint?' aria-describedby="hint'+n+(q.advanced?' case'+n:'')+'"':'')+'>'+
+    header+hints+(q.advanced?showCase(q):'')+choices+(q.advanced?confidenceControl(q):'')+'</section>';
+}
+app.innerHTML=sections.map(([title,graphic],i)=>{
+  const optional=i>=advancedFrom;
+  const note=i===advancedFrom?'<div class="practice-intro"><span>下面 8 题选做。根据题中条件，选出你认为成立的所有说法。<br>不用运行代码或查资料。拿不准时可以标记把握程度，也可以选“暂时判断不了”。</span>'+
+    '<button class="jumpReport" type="button">直接看汇总'+icon('down')+'</button></div>':'';
+  return '<section class="group" id="g'+i+'" aria-label="'+title+'">'+(i?'<div class="groupTitle">'+icon(graphic)+title+
+    (optional?'<span class="opt-badge">进阶选做</span>':'')+'</div>':'')+note+
+    mainQs.filter(q=>group(q)===i).map(makeQuestion).join('')+'</section>';
+}).join('');
+
+const card=q=>byId('q'+q.id);
+// 子题嵌在主选项内部。只绑定本题的控件，不能把子题的勾选算进主问题。
+const controls=new Map(questions.map(q=>[q.id,all(q.matrix?'input':'input[name="q'+q.id+'"]',card(q))]));
+const rows=all('.concept-row');
+const groups=all('.group');
+const columns=window.matchMedia('(min-width:681px)');
+function arrangeOptions(){
+  // 宽屏左右两栏可以分别展开，窄屏恢复成原始题序。复用同一批节点，保留答案与折叠状态。
+  for(const root of all('.choices.branching')){
+    if(columns.matches===root.classList.contains('two-stacks'))continue;
+    const cells=all('.choice-unit',root).sort((a,b)=>Number(a.dataset.order)-Number(b.dataset.order));
+    root.classList.toggle('two-stacks',columns.matches);
+    if(!columns.matches){
+      root.replaceChildren(...cells);
+    }else{
+      const sides=[document.createElement('div'),document.createElement('div')];
+      sides.forEach(side=>side.className='choice-stack');
+      cells.forEach((cell,i)=>sides[i%2].append(cell));
+      root.replaceChildren(...sides);
+    }
+  }
+}
+arrangeOptions();
+if(columns.addEventListener)columns.addEventListener('change',arrangeOptions);
+else columns.addListener(arrangeOptions);
+let currentSection=-1;
+document.querySelector('nav.navs').innerHTML=sections.map(([s,ic],i)=>
+  (i===advancedFrom?'<div class="opt-nav">进阶选做<span id="advancedCount">0 / 8</span></div>':'')+
+  '<button class="nav-item" data-index="'+i+'" data-to="'+(4*i+1)+'">'+icon(ic)+s+'<small></small></button>'
+).join('');
+const navItems=all('.nav-item');
+const aspectFor=q=>q.options[answer(q)[0]]?.[2]?'':q.aspect;
+function paintDetail(q){
+  const el=card(q),unit=byId('unit'+q.id),visible=relevant(q),open=visible&&!folded.has(q.id);
+  const picked=answer(q).map(n=>q.options[n][0]);
+  const action=(open?'收起':'展开')+'「'+q.label+'」的补充问题';
+  el.hidden=!visible;
+  unit.classList.toggle('chosen',visible);
+  unit.classList.toggle('collapsed',visible&&!open);
+  byId('detail'+q.id).hidden=!open;
+  const toggle=byId('toggle'+q.id),fold=el.querySelector('.fold');
+  toggle.hidden=!visible;
+  for(const button of [toggle,fold]){
+    button.title=action;
+    button.setAttribute('aria-expanded',String(open));
+  }
+  toggle.setAttribute('aria-label',action);
+  const compact=el.querySelector('.compact-answer'),prompt=el.querySelector('.childTitle');
+  const showAnswer=!open&&picked.length>0;
+  prompt.classList.toggle('visually-hidden',showAnswer);
+  compact.hidden=!showAnswer;
+  compact.textContent=showAnswer?(aspectFor(q)?q.aspect+'　':'')+picked.join('、'):'';
+  const note=el.querySelector('.noreply');
+  note.textContent=open?(picked.length?'已选 '+picked.length+' 项':'选填'):'展开';
+}
+function paint(q){
+  const el=card(q),fields=controls.get(q.id),a=answer(q);
+  if(q.advanced)paintConfidence(q);
+  if(q.parent)paintDetail(q);
+  else{
+    const count=a.filter(n=>n>=0).length;
+    el.querySelector('.type').textContent=q.matrix?(count?count+' / '+concepts.length+' 行':'每行单选'):(count?'已选 '+count+' 项':'可多选');
+  }
+  el.classList.toggle('done',done(q));
+  fields.forEach((x,i)=>{
+    const selected=q.matrix?a[Math.floor(i/levels.length)]===Number(x.value):a.includes(Number(x.value));
+    if(x.checked!==selected)x.checked=selected;
+    x.parentElement.classList.toggle('selected',selected);
+  });
+}
+
+// 每个主选项携带自己的追问及作答。页面、文本和截图使用同一份对应关系，避免多选时错配。
+let selectionGroups=[];
+function collectGroups(){
+  const result=[];
+  for(const q of mainQs){
+    const picks=answer(q);
+    if(!picks.some(n=>n>=0))continue;
+    const items=[];
+    if(q.matrix){
+      concepts.forEach(([word,abbr,short],k)=>{
+        if(picks[k]<0)return;
+        const level=levels[picks[k]];
+        items.push({full:word+(abbr?'（'+abbr+'）':'')+' — '+level,short:short+'（'+level+'）'});
+      });
+    }else{
+      for(const i of picks){
+        const child=q.children.find(c=>c.trigger===i);
+        const replies=child?answer(child).map(n=>child.options[n][0]):[];
+        items.push({full:q.options[i][0],short:q.options[i][1],index:i,child,replies});
+      }
+    }
+    result.push({q,items});
+  }
+  return result;
+}
+function summaryCounts(){
+  const advanced=selectionGroups.filter(g=>g.q.advanced).length;
+  return {main:selectionGroups.length-advanced,advanced,extras:selectionGroups.reduce((n,g)=>n+g.items.filter(item=>item.replies?.length).length,0)};
+}
+function renderAnswers({q,items}){
+  const heading='<button class="review-question" data-to="'+q.id+'">'+
+    '<span class="idx">'+code(q)+'</span><span>'+q.title+'</span>'+icon('next')+'</button>';
+  let body='';
+  if(q.advanced)body=renderChoiceResult(q,items);
+  else if(!items.some(it=>it.child)){
+    const tail=q.matrix&&!done(q)?'　（已选 '+items.length+'/'+concepts.length+' 行）':'';
+    body='<button class="answer-row compact-row" data-to="'+q.id+'">'+items.map(it=>it.short).join(' · ')+tail+'</button>';
+  }else{
+    body=items.map(it=>{
+      const link=it.child||q;
+      const response=it.replies.length?'<span class="recap-detail"><span class="turn" aria-hidden="true"></span><span>'+(aspectFor(it.child)?'<b>'+it.child.aspect+'</b>':'')+it.replies.join('、')+'</span></span>':'';
+      return '<button class="answer-row linked-row" data-to="'+link.id+'" title="回到这项选择">'+
+        '<span class="recap-choice">'+it.full+'</span>'+response+'</button>';
+    }).join('');
+  }
+  return '<section class="review-block">'+heading+'<div class="recap-content">'+body+'</div></section>';
+}
+function makeImageRows(){
+  const data=[];
+  for(const {q,items} of selectionGroups){
+    const base={n:number(q),cap:q.label,code:code(q)};
+    if(q.advanced){
+      const parts=[items.map(it=>it.short).join('、')];
+      if(confidence(q))parts.push('把握程度 '+confidence(q));
+      data.push({...base,parts});
+    }else if(!items.some(it=>it.replies?.length)){
+      const parts=items.map(it=>it.short);
+      if(q.matrix&&!done(q))parts.push('已选 '+items.length+'/'+concepts.length+' 行');
+      data.push({...base,parts});
+    }else{
+      for(const it of items){
+        data.push({...base,parts:[it.full],detail:it.replies.length?{aspect:aspectFor(it.child),parts:it.replies}:null});
+      }
+    }
+  }
+  return data;
+}
+function buildSummary(){
+  byId('copyNote').hidden=true;
+  byId('manualCopy').hidden=true;
+  byId('fallbackText').value='';
+  selectionGroups=collectGroups();
+  summaryRows=makeImageRows();
+  const count=selectionGroups.length;
+  byId('report').hidden=!count;
+  const {main,extras,advanced}=summaryCounts();
+  byId('summaryCount').textContent='自评 '+main+' · 补充 '+extras+' · 进阶 '+advanced;
+  byId('summaryHint').textContent=count?'可以直接复制答案发给老师，也可以导出 TXT。点任意一项回到原题修改。':'勾选后即可复制答案或导出 TXT，没填完也可以。';
+  byId('answerList').innerHTML=selectionGroups.map(renderAnswers).join('');
+  byId('unfinished').hidden=missing.length===0;
+  byId('lack').textContent='还有 '+missing.length+' 道自评题未填完，展开查看题号';
+  byId('missing').innerHTML=missing.map(q=>'<button data-to="'+q.id+'" title="'+q.label+' · '+q.title+'" aria-label="回到 '+code(q)+' '+q.label+'">'+code(q)+'</button>').join('');
+  byId('reset').disabled=!count;
+}
+
+function mobileProgress(){
+  const advanced=currentSection>=advancedFrom&&currentSection<sections.length;
+  const n=advanced?summaryCounts().advanced:mainCount-missing.length;
+  const size=advanced?practiceQs.length:mainCount;
+  byId('mobileCount').textContent=n;
+  document.querySelector('.mprogress .total').textContent=size;
+  document.querySelector('.mprogress .fill').style.width=(100*n/size)+'%';
+  document.querySelector('.mprogress').setAttribute('aria-label',(advanced?'进阶选做':'自评')+'已填 '+n+' 题，共 '+size+' 题');
+}
+function progress(){
+  const complete=mainCount-missing.length;
+  const {advanced,extras}=summaryCounts();
+  byId('count').textContent=complete;
+  byId('advancedCount').textContent=advanced+' / '+practiceQs.length;
+  byId('followCount').textContent=extras?'另有 '+extras+' 项补充回答':'补充问题选填，随时可导出';
+  const meter=document.querySelector('[role=progressbar]');
+  meter.setAttribute('aria-valuemax',mainCount);
+  meter.setAttribute('aria-valuenow',complete);
+  meter.querySelector('.fill').style.width=(100*complete/mainCount)+'%';
+  mobileProgress();
+  navItems.forEach((b,i)=>{
+    const qs=mainQs.filter(q=>group(q)===i),n=qs.filter(done).length;
+    b.querySelector('small').innerHTML=n===qs.length?icon('done'):n+'/'+qs.length;
+    b.setAttribute('aria-label',(i>=advancedFrom?'进阶选做，':'')+sections[i][0]+'，已填 '+n+' 题，共 '+qs.length+' 题');
+  });
+}
+function redraw(){
+  rebuild();questions.forEach(paint);buildSummary();progress();save();updateSection();
+}
+app.addEventListener('change',e=>{
+  const x=e.target;
+  if(!x.matches('input'))return;
+  const q=lookup.get(x.closest('.question').dataset.id);
+  const was=path.length;
+  if(q.matrix){
+    state[q.id]=rows.map(row=>{const field=row.querySelector('input:checked');return field?Number(field.value):-1;});
+  }else{
+    const fields=controls.get(q.id);
+    if(x.checked)fields.forEach(other=>{
+      if(other!==x&&(q.options[Number(x.value)][2]||q.options[Number(other.value)][2]))other.checked=false;
+    });
+    state[q.id]=fields.filter(el=>el.checked).map(el=>Number(el.value));
+  }
+  rebuild();paint(q);
+  if(!q.parent)q.children.forEach(paint);
+  buildSummary();progress();save();updateSection();
+  byId('status').textContent=(was<path.length?'已展开对应的补充问题。':was>path.length?'已取消相关补充回答。':'')+'答案汇总已更新。';
+});
+function setOpen(q,open){
+  if(!q.parent||!relevant(q))return;
+  if(open)folded.delete(q.id);else folded.add(q.id);
+  paintDetail(q);save();
+}
+app.addEventListener('click',e=>{
+  const choice=e.target.closest('button[data-cert]');
+  if(choice){
+    const q=lookup.get(choice.closest('.mainq').dataset.id);
+    if(!hasJudgment(q))return;
+    const value=Number(choice.dataset.cert);
+    if(certainty[q.id]===value)delete certainty[q.id];else certainty[q.id]=value;
+    paintConfidence(q);buildSummary();save();
+    byId('status').textContent='把握程度和答案汇总已更新。';return;
+  }
+  const button=e.target.closest('button[data-fold]');
+  if(!button)return;
+  const q=lookup.get(button.dataset.fold);
+  if(relevant(q))setOpen(q,folded.has(q.id));
+});
+function updateSection(){
+  const marker=Math.min(200,innerHeight*.28);
+  let active=0;
+  groups.forEach((el,i)=>{if(el.getBoundingClientRect().top<=marker)active=i;});
+  if(byId('summary').getBoundingClientRect().top<=marker)active=sections.length;
+  if(active===currentSection)return;
+  currentSection=active;
+  navItems.forEach(b=>{
+    const yes=Number(b.dataset.index)===active;
+    b.classList.toggle('current',yes);
+    if(yes)b.setAttribute('aria-current','location');else b.removeAttribute('aria-current');
+  });
+  byId('mobileSection').textContent=active===sections.length?'调查目录':sections[active][0];
+  mobileProgress();
+}
+let frame=0;
+window.addEventListener('scroll',()=>{
+  if(!frame)frame=requestAnimationFrame(()=>{updateSection();frame=0;});
+},{passive:true});
+function chooser(){
+  byId('menu').innerHTML=sections.map(([title],i)=>{
+    const qs=path.filter(q=>group(q)===i);
+    return '<div class="nav-unit"><h3>'+(i>=advancedFrom?'进阶选做 · ':'')+title+'</h3><div class="grid">'+qs.map(q=>
+      '<button data-to="'+q.id+'" class="'+(done(q)?'filled ':'')+(q.id===currentId?'active':'')+
+      '" title="'+q.title+'" aria-label="'+code(q)+' '+q.label+(done(q)?'，已填':'，待填')+'">'+code(q)+'</button>').join('')+'</div></div>';
+  }).join('');
+  modal(nav);
+}
+
+function go(el){
+  if(nav.open)nav.close();
+  if(!el||el.hidden)return;
+  el.focus({preventScroll:true});
+  el.scrollIntoView({block:'start',behavior:'instant'});
+  updateSection();
+}
+function showMenu(){
+  const first=path.find(q=>card(q).getBoundingClientRect().bottom>90);
+  currentId=first?first.id:'';
+  chooser();
+}
+let currentId='';
+all('.openAllNav, #openNav').forEach(btn=>btn.onclick=showMenu);
+byId('closeNav').onclick=()=>nav.close();
+all('.jumpReport').forEach(btn=>btn.onclick=()=>go(byId('summary')));
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('[data-to]');
+  if(!btn)return;
+  const target=byId('unit'+btn.dataset.to)||byId('q'+btn.dataset.to);
+  if(!target||target.hidden)return;
+  const q=lookup.get(btn.dataset.to);
+  if(q.parent)setOpen(q,true);
+  const isStart=q.advanced&&btn.matches('.nav-item')&&number(q)===coreCount+1;
+  if(isStart)groups[advancedFrom].setAttribute('tabindex','-1');
+  go(isStart?groups[advancedFrom]:target);
+  target.classList.remove('flash');
+  requestAnimationFrame(()=>target.classList.add('flash'));
+});
+byId('backTop').onclick=()=>window.scrollTo({top:0,behavior:'instant'});
+byId('reset').onclick=()=>modal(confirmBox);
+byId('cancelReset').onclick=()=>confirmBox.close();
+byId('confirmReset').onclick=()=>{
+  confirmBox.close();state={};certainty={};folded.clear();redraw();byId('unfinished').open=false;
+  window.scrollTo({top:0,behavior:'instant'});
+  byId('q1').focus({preventScroll:true});
+};
+load();redraw();
+window.addEventListener('pageshow',e=>{if(e.persisted)redraw();});
+
+// 文本完整保留主选项，紧接着列出该项的追问和作答。
+function answerText(){
+  const {main,extras,advanced}=summaryCounts();
+  const complete=mainCount-missing.length;
+  const undecided=practiceQs.filter(q=>done(q)&&!hasJudgment(q)).length;
+  const output=['AI Agent 开发 · 学前小调查 V6',
+    '自评已完成 '+complete+' / '+mainCount+' 题'+(main>complete?'，另有 '+(main-complete)+' 题填写了一部分':'')+'。补充回答共 '+extras+' 项。',
+    '进阶选做已填 '+advanced+' / '+practiceQs.length+' 题'+(undecided?'，其中 '+undecided+' 题暂时判断不了':'')+'。'];
+  let prev=-1;
+  for(const {q,items} of selectionGroups){
+    if(group(q)!==prev){
+      prev=group(q);
+      output.push('','【'+(q.advanced?'进阶选做 · ':'')+sections[prev][0]+'】');
+    }
+    output.push('',code(q)+'  '+q.title);
+    if(q.advanced){
+      const note=confidence(q);
+      output.push('  选项  '+items.map(it=>it.short).join('、')+(note?'  ｜  把握  '+note:''));
+      if(!note)continue;
+    }
+    for(const it of items){
+      output.push('  · '+it.full);
+      if(it.replies?.length){
+        output.push('    └ '+it.child.title,'       '+it.replies.join('、'));
+      }
+    }
+    if(q.matrix&&!done(q))output.push('  （本题已填 '+items.length+' / '+concepts.length+' 行）');
+  }
+  const empty=mainQs.filter(q=>!q.advanced&&!answer(q).some(n=>n>=0)).map(code);
+  const skipped=practiceQs.filter(q=>!done(q)).map(code);
+  if(empty.length)output.push('','未作答的自评题  '+empty.join('、'));
+  if(skipped.length)output.push('','未作答的进阶题  '+skipped.join('、'));
+  return output.join('\r\n');
+}
+function showCopyNote(message){
+  const info=byId('copyNote');info.textContent=message;info.hidden=false;
+}
+function manual(text){
+  byId('manualCopy').hidden=false;
+  const field=byId('fallbackText');field.value=text;field.focus({preventScroll:true});field.select();
+  field.setSelectionRange(0,field.value.length);
+}
+byId('copyText').onclick=async()=>{
+  if(!summaryRows.length)return;
+  const text=answerText();
+  byId('copyNote').hidden=byId('manualCopy').hidden=true;
+  let copied=false;
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);copied=true;}
+  }catch(e){}
+  if(text!==answerText())return;
+  if(!copied){
+    const temp=document.createElement('textarea');
+    temp.readOnly=true;temp.value=text;
+    temp.style.cssText='position:fixed;left:0;top:0;opacity:0;height:1px;width:1px;font-size:16px';
+    document.body.appendChild(temp);
+    try{temp.focus({preventScroll:true});temp.select();temp.setSelectionRange(0,text.length);copied=document.execCommand('copy');}catch(e){}
+    temp.remove();byId('copyText').focus({preventScroll:true});
+  }
+  if(copied)showCopyNote('答案已复制，可以直接粘贴发给老师。');else manual(text);
+};
+byId('exportTxt').onclick=()=>{
+  if(!summaryRows.length)return;
+  const text=answerText();
+  const link=document.createElement('a');
+  let url;
+  try{
+    if(!('download' in link))return manual(text);
+    const file=new Blob(['\ufeff',text],{type:'text/plain;charset=utf-8'});
+    url=URL.createObjectURL(file);
+    link.href=url;link.download='AI Agent 开发-学前调查答案.txt';
+    document.body.appendChild(link);link.click();
+    showCopyNote('已请求下载 TXT 文件。若浏览器未保存，请点“复制答案”。');
+  }catch(e){manual(text);}
+  finally{link.remove();if(url)setTimeout(()=>URL.revokeObjectURL(url),60000);}
+};
+// 截图和下载共用同一组简写，逐项实测文字宽度，换行时保留所有内容。
+const fontFamily='"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",Arial,sans-serif';
+const font=(px,bold=false)=>(bold?'bold ':'normal ')+px+'px '+fontFamily;
+const measure=document.createElement('canvas').getContext('2d');
+function breakLines(parts,maxWidth){
+  const result=[];
+  let line='';
+  for(const part of parts){
+    const proposed=line?line+' · '+part:part;
+    if(measure.measureText(proposed).width<=maxWidth){line=proposed;continue;}
+    if(line)result.push(line);
+    line='';
+    for(const ch of part){
+      if(line&&measure.measureText(line+ch).width>maxWidth){
+        result.push(line);line='';
+      }
+      line+=ch;
+    }
+  }
+  if(line)result.push(line);
+  return result;
+}
+function sheetLayout(w,mode){
+  const mobile=w<520, compact=mode==='compact';
+  const size=mobile?(compact?12:13):(compact?14:16);
+  const padX=mobile?10:20, titleSize=mobile?(w<345?15:17):20;
+  const top=mobile?68:76, bottom=mobile?10:13;
+  const numX=padX, labelX=numX+(mobile?30:38);
+  measure.font=font(size,true);
+  const labelWidth=Math.ceil(Math.max(...summaryRows.map(r=>measure.measureText(r.cap).width)));
+  const textX=labelX+labelWidth+(mobile?8:18);
+  const lineHeight=Math.ceil(size*1.42), gap=compact?9:(mobile?14:18);
+  const detailIndent=mobile?14:19, subsize=mobile?size:size-1;
+  const data=summaryRows.map(r=>{
+    measure.font=font(size,!!r.detail);
+    const lines=breakLines(r.parts,w-textX-padX-2);
+    measure.font=font(subsize);
+    const detailLines=r.detail?breakLines(r.detail.parts.map((part,i)=>i||!r.detail.aspect?part:r.detail.aspect+'  '+part),w-textX-padX-detailIndent-3):[];
+    // 整个选项连同补充回答占一行，分页时也不拆开。
+    return {...r,lines,detailLines,h:(lines.length+detailLines.length)*lineHeight+gap+(detailLines.length?4:0)};
+  });
+  return {w,top,bottom,padX,titleSize,numX,labelX,textX,size,lineHeight,gap,data,detailIndent,subsize};
+}
+function fitSheets(w,height){
+  let layout=sheetLayout(w,'normal');
+  const calcHeight=l=>l.top+l.bottom+l.data.reduce((sum,r)=>sum+r.h,0);
+  if(calcHeight(layout)>height){
+    const compact=sheetLayout(w,'compact');
+    if(calcHeight(compact)<=height)layout=compact;
+    else if(calcHeight(layout)>height*1.88)layout=compact;
+  }
+  const available=height-layout.top-layout.bottom;
+  // 使用动态规划，首先减少截图数量，再尽量让每个追问与主问题同页、各页留白相近。
+  const data=layout.data, best=Array(data.length+1);
+  best[data.length]={cost:0,pages:[]};
+  for(let i=data.length-1;i>=0;i--){
+    let used=0;
+    for(let j=i;j<data.length;j++){
+      used+=data[j].h;
+      if(used>available&&j>i)break;
+      const split=data[j+1]&&data[j+1].n===data[j].n;
+      const cost=1e9+(split?1e6:0)+Math.pow(1-used/Math.max(1,available),2)+best[j+1].cost;
+      if(!best[i]||cost<best[i].cost)best[i]={cost,pages:[data.slice(i,j+1),...best[j+1].pages]};
+    }
+  }
+  return {layout,pages:best[0].pages};
+}
+function draw(layout,data,page,total,ratio){
+  const {w,top,bottom,padX,numX,labelX,textX,size,lineHeight,gap,titleSize}=layout;
+  const height=top+bottom+data.reduce((n,r)=>n+r.h,0);
+  const cvs=document.createElement('canvas');
+  cvs.width=w*ratio;cvs.height=height*ratio;
+  const c=cvs.getContext('2d');
+  c.scale(ratio,ratio);c.fillStyle='#fff';c.fillRect(0,0,w,height);
+  c.fillStyle='#e8ebff';c.fillRect(0,0,w,top);
+  c.fillStyle='#5155db';c.fillRect(0,0,5,top);
+  c.textBaseline='middle';
+  const print=(txt,x,y,px,bold,color)=>{
+    c.font=font(px,bold);c.fillStyle=color;c.fillText(txt,x,y);
+  };
+  print('AI Agent 开发 · 学前小调查',padX+4,top/2-10,titleSize,true,'#1c2852');
+  const counts=summaryCounts();
+  const subtitle='自评 '+counts.main+'/20  ·  补充 '+counts.extras+' 项  ·  进阶 '+counts.advanced+'/8'+(missing.length?'  ·  部分填写':'');
+  print(subtitle,padX+4,top/2+14,w<520?11:13,false,'#525f82');
+  c.textAlign='right';
+  print(total===1?'答案汇总':(page+1)+' / '+total+' 张',w-padX-2,top/2-10,w<520?12:14,true,'#4748cb');
+  c.textAlign='left';
+  let y=top,prior=null;
+  const {detailIndent,subsize}=layout;
+  for(const r of data){
+    const first=prior!==r.n;
+    if(Math.floor((r.n-1)/4)%2===1){c.fillStyle='#f6f7fe';c.fillRect(0,y,w,r.h);}
+    const start=first?padX:textX;
+    if(prior!==null){c.fillStyle='#e4e8f1';c.fillRect(start,y,w-start-padX,1);}
+    const baseline=y+gap/2+lineHeight/2+1;
+    if(first){
+      print(r.code,numX,baseline,size-1,true,'#5153cc');
+      print(r.cap,labelX,baseline,size,true,'#1e2a4b');
+    }
+    r.lines.forEach((line,j)=>print(line,textX,baseline+j*lineHeight,size,!!r.detail,'#334362'));
+    if(r.detail){
+      const base=baseline+r.lines.length*lineHeight+4;
+      c.beginPath();c.strokeStyle='#8994dc';c.lineWidth=1.2;
+      c.moveTo(textX+2,base-lineHeight*.64);c.lineTo(textX+2,base-4);
+      c.quadraticCurveTo(textX+2,base-1,textX+6,base-1);c.lineTo(textX+detailIndent-4,base-1);c.stroke();
+      r.detailLines.forEach((line,j)=>print(line,textX+detailIndent,base+j*lineHeight,subsize,false,'#4c5886'));
+    }
+    y+=r.h;prior=r.n;
+  }
+  return cvs.toDataURL('image/png');
+}
+const area=byId('sheetArea'), img=byId('sheet');
+let preview=null, pageIndex=0;
+function renderPage(){
+  if(!preview)return;
+  const {layout,pages}=preview;
+  const total=pages.length;
+  pageIndex=Math.max(0,Math.min(total-1,pageIndex));
+  byId('flip').hidden=total===1;
+  byId('prevSheet').disabled=pageIndex===0;
+  byId('nextSheet').disabled=pageIndex===total-1;
+  byId('pageCount').textContent=(pageIndex+1)+' / '+total;
+  const chunk=pages[pageIndex];
+  img.width=layout.w;
+  img.alt='学前调查汇总，第 '+chunk[0].code+' 到 '+chunk[chunk.length-1].code+' 题';
+  img.src=draw(layout,chunk,pageIndex,total,3);
+  byId('viewHint').textContent=total>1?'请逐张截图，共 '+total+' 张。':'请截图发给老师。';
+  area.scrollTop=0;
+}
+function layoutViewer(){
+  const w=Math.min(area.clientWidth,940);
+  if(w<1)return;
+  preview=fitSheets(w,area.clientHeight-3);
+  renderPage();
+}
+byId('capture').onclick=()=>{
+  if(!summaryRows.length)return;
+  pageIndex=0;modal(viewer);layoutViewer();
+};
+byId('closeView').onclick=()=>viewer.close();
+viewer.addEventListener('close',()=>{preview=null;img.removeAttribute('src');});
+byId('prevSheet').onclick=()=>{pageIndex--;renderPage();};
+byId('nextSheet').onclick=()=>{pageIndex++;renderPage();};
+viewer.addEventListener('keydown',e=>{
+  if(!preview)return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();pageIndex+=e.key==='ArrowLeft'?-1:1;renderPage();}
+});
+let resizeTimer;
+window.addEventListener('resize',()=>{
+  updateSection();
+  clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(()=>{if(viewer.open&&preview)layoutViewer();},100);
+});
+function downloadImage(){
+  if(!summaryRows.length)return;
+  const layout=sheetLayout(540,'normal');
+  const h=layout.top+layout.bottom+layout.data.reduce((n,r)=>n+r.h,0);
+  const scale=Math.max(1,Math.min(3,Math.floor(Math.sqrt(15000000/(h*layout.w))),Math.floor(15800/h)));
+  const url=draw(layout,layout.data,0,1,scale);
+  const a=document.createElement('a');
+  a.href=url;a.download='AI Agent 开发-学前调查汇总.png';
+  document.body.appendChild(a);a.click();a.remove();
+  if(navigator.maxTouchPoints>0||!('download' in a)){
+    if(!viewer.open)modal(viewer);
+    preview=null;byId('flip').hidden=true;img.width=540;img.src=url;img.alt='学前调查汇总图，自评 '+summaryCounts().main+' 题，进阶 '+summaryCounts().advanced+' 题';
+    byId('viewHint').textContent='未下载时，可长按图片保存。';area.scrollTop=0;
+  }
+}
+byId('download').onclick=downloadImage;
+byId('saveView').onclick=downloadImage;
+</script>
+</body>
+</html>
