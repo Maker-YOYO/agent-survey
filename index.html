@@ -56,15 +56,9 @@ h1 .mark{position:relative;white-space:nowrap;display:inline-block;margin-left:.
 .nav-item.current{color:var(--brand);background:var(--soft);font-weight:650}
 .nav-item.current .ic,.nav-item.current small{color:var(--brand)}
 .nav-item small .ic{width:17px;height:17px;color:var(--brand)}
-.jump{border-top:1px solid var(--line);margin:15px 5px 0;padding-top:16px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 17px;min-height:44px;line-height:1.45;font-size:15px;font-weight:600;border:1px solid var(--border);background:white;border-radius:11px;transition:background .16s,color .16s,border .16s}
 .btn .ic{width:18px;height:18px}
-.btn.light{color:var(--brand);border-color:#d7dafb}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:white}
-.jump .btn{width:100%}
-.side-note,.footer-note{display:flex;align-items:center;justify-content:center;gap:5px;color:#717b91;font-size:13px}
-.side-note{margin-top:16px}
-.side-note .ic,.footer-note .ic{width:15px;height:15px}
 .mobile-panel{display:none}
 main{min-width:0}
 .group{display:grid;gap:16px}
@@ -99,38 +93,19 @@ main{min-width:0}
 .summary{margin-top:22px}
 .section-title{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px}
 .section-title .ic{color:var(--brand);width:23px;height:23px}
-.remain{background:#f6f7fc;border-radius:14px;padding:18px 19px;margin-top:17px}
-.remain p{font-size:14px;color:#58647d}
 #missing{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
 #missing button{background:white;border:1px solid #dadff1;color:#464db4;font-size:14px;min-width:40px;min-height:40px;padding:5px;border-radius:9px;font-weight:600}
-.remain .btn{margin-top:18px}
-.summary-actions{display:flex;gap:10px;flex-wrap:wrap;margin:17px 0}
 .action-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 4px 0}
 .text-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#66738d;font-size:14px;padding:9px 2px;min-height:42px}
 .text-btn .ic{width:15px;height:15px}
-.footer-note{display:none}
 dialog{color:var(--ink);padding:0;border:0;border-radius:20px;max-width:calc(100vw - 28px);box-shadow:0 14px 70px #1d244640}
 dialog::backdrop{background:#15214875;backdrop-filter:blur(3px)}
 #confirmDialog{width:364px;padding:25px}
 #confirmDialog h2{font-size:20px}
 #confirmDialog p{color:var(--muted);margin:12px 0 22px}
 .buttons{display:flex;gap:12px;justify-content:flex-end}
-#viewer{width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;background:#edf0f8;border-radius:0;padding:10px 8px;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom));overflow:hidden}
-#viewer[open]{display:flex;flex-direction:column;align-items:center;gap:8px}
-#viewer::backdrop{background:#edf0f8;backdrop-filter:none}
-#sheetArea{flex:1;width:100%;min-height:0;display:flex;flex-direction:column;align-items:center;overflow:auto;overscroll-behavior:contain}
-#sheet{display:block;margin:auto;max-width:100%;border-radius:12px;background:white;flex-shrink:0}
-.viewer-bar{width:100%;max-width:940px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
-.viewer-bar .text-btn{padding:9px 6px;color:#414d69}
-.viewer-bar .text-btn .ic{width:18px;height:18px}
-#flip{display:flex;align-items:center;gap:10px}
-#flip output{font-size:14px;font-variant-numeric:tabular-nums}
-#flip button{width:44px;height:41px;padding:0;display:grid;place-items:center;background:white;border:1px solid #dce0ed;border-radius:10px}
-#viewHint{font-size:13px;color:#596581;line-height:1.5}
-.viewer-bar .btn{font-size:14px;white-space:nowrap;padding:9px 14px;min-height:41px}
 #navDialog{width:350px;padding:20px}
 #navDialog .section-title{font-size:17px;justify-content:space-between;margin-bottom:10px}
-#navDialog .jump{margin-left:0;margin-right:0}
 body.locked{overflow:hidden}
 @media(hover:hover){
   .option:not(.selected):hover,.level:not(.selected):hover,.btn:not(.primary):hover,#missing button:hover{background:#f7f7ff;border-color:#9b9df1}
@@ -165,10 +140,6 @@ body.locked{overflow:hidden}
   .mprogress .meter{flex:1;margin:0;height:6px}
   .mprogress .digits{font-size:13px}
   .mprogress .digits b{font-size:16px}
-  .moblink{color:var(--brand);font-size:14px;font-weight:600;display:flex;gap:3px;align-items:center;min-height:40px}
-  .moblink .ic{width:15px;height:15px}
-  .mobile-panel.finished .moblink{background:var(--accent);color:white;min-height:34px;padding:0 10px;border-radius:9px}
-  .footer-note{display:flex}
   .question,.summary{padding:23px 22px}
 }
 @media(max-width:680px){
@@ -205,10 +176,7 @@ body.locked{overflow:hidden}
   .level{font-size:clamp(11px,3.25vw,14px);border-radius:8px;min-height:42px}
   .summary{margin-top:16px}
   .section-title{font-size:19px}
-  .remain{padding:15px}
-  .summary-actions .btn{flex:1;font-size:14px;padding:10px 7px;gap:6px}
   .action-footer{flex-wrap:wrap;gap:0 10px;margin:12px 2px 0}
-  .footer-note{width:100%;order:3;margin-top:10px}
   .action-footer .text-btn{font-size:13px}
 }
 @media(max-width:360px){
@@ -229,8 +197,6 @@ html{scroll-behavior:auto;overflow-anchor:none}
 .hero-text p{max-width:100%;text-wrap:pretty}
 #followCount{font-size:12px;color:#6a7690;margin-top:5px}
 .meter{margin-top:10px}
-.openAllNav{display:flex;width:100%;gap:8px;margin-top:6px;padding-bottom:2px}
-.side-note{margin-top:6px}
 .group{display:block}
 .group+.group{margin-top:28px}
 .mainq+.mainq{margin-top:16px}
@@ -256,9 +222,6 @@ html{scroll-behavior:auto;overflow-anchor:none}
 .grid button:hover{border-color:var(--accent)}
 @media(max-width:860px){
   .sidebar{display:none}
-  .mobile-panel .jumpReport{white-space:nowrap;gap:4px;flex-shrink:0}
-  .mobile-panel .jumpReport .selectedCount{font-size:12px;min-width:14px;color:inherit}
-  .mobile-panel.finished .moblink{background:transparent;color:var(--brand);padding:0}
   .meta{gap:10px;font-size:13px}
   .meta span+span:before{margin-right:4px}
 }
@@ -281,39 +244,18 @@ html{scroll-behavior:auto;overflow-anchor:none}
   .short .option{font-size:12px;gap:5px;padding-left:7px}
   .mobile-panel{gap:9px}
   .mprogress{gap:6px}
-  .summary-actions .btn{font-size:13px}
 }
 
 
-/* 导出入口随目录排版，补充选项和主选项独立。 */
-.report-link{border-top:1px solid var(--line);margin:12px 0 -4px;padding-top:7px}
-.report-link button{display:flex;align-items:center;width:100%;padding:11px 12px;gap:11px;border-radius:10px;color:#58647c;text-align:left;font-size:14px}
-.report-link button:hover,.openAllNav:hover{color:var(--brand);background:#f7f8fc}
-.report-link .ic{width:18px;height:18px;color:#707e9b}
-.report-link .tail{margin-left:auto;width:16px;height:16px}
-.openAllNav{border-radius:9px;padding:8px 4px 5px;font-size:13px}
-.moblink.jumpReport{color:#55617b;font-size:13px;font-weight:500}
 .hero-text p{max-width:98%;text-wrap:balance}
 #summaryCount{font-weight:500;color:var(--muted)}
-.summary-actions{margin-top:16px;gap:9px}
-.summary-actions .btn{min-height:41px;padding:9px 15px;font-size:14px;color:#4a5870;gap:7px;font-weight:500}
-.summary-actions .btn.light{background:#f3f4ff;color:#424ab5;border-color:#e0e2fb;font-weight:600}
-.summary-actions .btn:hover{background:#edf0ff;border-color:#c6ccf7}
-#copyNote,#manualCopy{font-size:14px;color:#4b5393;margin-top:12px}
-#fallbackText{font-family:inherit;font-size:14px;line-height:1.7;display:block;resize:vertical;border-radius:10px;width:100%;color:var(--ink);background:#fafbfe;padding:10px;border:1px solid var(--border);margin-top:9px}
-@media(max-width:860px){
-  .mobile-panel .jumpReport{gap:4px}
-}
+
 @media(max-width:680px){
   .hero-text p{max-width:100%}
-  .summary-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .summary-actions .btn{padding:9px 6px;gap:6px;font-size:14px}
   #summaryCount{font-size:12px}
 }
 @media(max-width:370px){
-  .summary-actions .btn{font-size:13px}
   #summaryCount{font-size:11px}
-  .mobile-panel .jumpReport{gap:2px;font-size:12px}
 }
 
 
@@ -463,7 +405,6 @@ html{scroll-behavior:auto;overflow-anchor:none}
   .navs{gap:3px}
   .nav-item{padding-top:8px;padding-bottom:8px}
   .opt-nav{margin-top:3px;padding-top:9px}
-  .report-link{margin-top:8px;padding-top:3px}
 }
 @media(max-width:680px){
   .practice .option{font-size:14px;gap:8px;padding:10px 11px}
@@ -483,23 +424,49 @@ html{scroll-behavior:auto;overflow-anchor:none}
 }
 @media(max-width:360px){.practice .option{padding:9px;font-size:13px}.cert-buttons button{font-size:12px}}
 
+
+/* 侧边栏和手机顶栏都直接下载同一份 TXT。 */
+.export-button{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:44px;padding:10px 18px;line-height:1.4;flex-shrink:0;border-radius:11px;background:var(--accent);color:#fff;font-size:15px;font-weight:600;white-space:nowrap;box-shadow:0 2px 4px #373ac51f;touch-action:manipulation}
+.export-button .ic{width:18px;height:18px;stroke-width:2}
+@media(hover:hover){.export-button:hover{background:#4144ce}}
+.export-button:active{background:#3539bc}
+.sidebar .export-button{width:100%;margin-top:16px}
+.export-reminder{font-size:14px;text-align:center;color:#566280;margin:12px 0 0;line-height:1.6}
+.export-notice{position:fixed;left:50%;bottom:24px;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);box-shadow:0 4px 22px #24325720;max-width:calc(100% - 28px);width:max-content;color:#fff;background:#263453;border-radius:10px;padding:10px 16px;z-index:12;pointer-events:none;font-size:14px;text-align:center}
+.export-notice:empty{display:none}
+#report>.export-button{margin-top:15px;min-width:152px}
+@media(min-width:861px) and (max-height:640px){
+  .sidebar{top:12px;max-height:calc(100vh - 24px)}
+  .sidebar .panel{display:flex;flex-direction:column;max-height:calc(100vh - 60px)}
+  .sidebar .navs{min-height:0;overflow-y:auto;scrollbar-width:thin}
+  .sidebar .export-button{margin-top:10px}
+  .export-reminder{margin-top:8px}
+}
+@media(max-width:860px){
+  .mobile-panel .export-button{font-size:13px;gap:5px;min-height:36px;padding:8px 11px;border-radius:9px;box-shadow:none}
+  .mobile-panel .export-button .ic{width:16px;height:16px}
+  .mprogress{min-width:0}
+}
+@media(max-width:680px){
+  #report>.export-button{width:100%;font-size:14px}
+}
+@media(max-width:370px){
+  .mobile-panel .export-button{padding:8px 10px}
+  .mobile-panel .export-button .ic{display:none}
+}
 </style>
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
   <symbol id="i-open" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4.5 16H4a2 2 0 0 1-2-2V5a3 3 0 0 1 3-3h9a2 2 0 0 1 2 2v.5"/></symbol>
-  <symbol id="i-text" viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 2v7h7M8 13h8M8 17h6"/></symbol>
   <symbol id="i-sheet" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="18" rx="3"/><rect x="9" y="2" width="6" height="4" rx="1.5" fill="#edf0ff"/><path d="M9 11h6M9 16h4"/></symbol>
-  <symbol id="i-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
   <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M9 9l4 12 2.2-5.8L21 13zM16 16l5 5M9 2v3M2 9h3M4 4l2 2M13 6l2-2M4 15l2-2"/></symbol>
   <symbol id="i-code" viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></symbol>
   <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M6 9l3 3-3 3M12 15h5"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M10 3.5C11.4 10 12.5 11 19 12.5 12.5 14 11.4 15 10 21.5 8.5 15 7.5 14 1 12.5 7.5 11 8.5 10 10 3.5ZM19 2v6M16 5h6"/></symbol>
   <symbol id="i-bot" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="4"/><path d="M12 3v4M10 3h2M8.5 12v3M15.5 12v3M1 12v3M23 12v3"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5.5 5.5L20 6.5"/></symbol>
   <symbol id="i-done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.8 12l3 3 5.7-6"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
@@ -507,9 +474,7 @@ html{scroll-behavior:auto;overflow-anchor:none}
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M2 5h1M2 12h1M2 19h1"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
   <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
-  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
   <symbol id="i-restore" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.6 7"/></symbol>
-  <symbol id="i-shot" viewBox="0 0 24 24"><path d="M3 8V4q0-1 1-1h4M16 3h4q1 0 1 1v4M21 16v4q0 1-1 1h-4M8 21H4q-1 0-1-1v-4"/><circle cx="12" cy="12" r="4"/></symbol>
   <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
 </defs></svg>
 <div class="wrapper">
@@ -580,35 +545,22 @@ html{scroll-behavior:auto;overflow-anchor:none}
         <p id="followCount">20 道自评，补充项选填</p><div class="meter" role="progressbar" aria-label="自评已填题数" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><div class="fill"></div></div>
       </div>
       <nav class="navs" aria-label="调查目录"></nav>
-      <div class="report-link">
-        <button class="jumpReport" type="button"><svg class="ic" aria-hidden="true"><use href="#i-sheet"/></svg>答案与导出<svg class="ic tail" aria-hidden="true"><use href="#i-down"/></svg></button>
-      </div>
+      <button id="exportTxt" class="export-button" type="button" data-export><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>导出答案</button>
     </div>
-    <button class="text-btn openNav openAllNav">按题号跳转<svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></button>
-    <p class="side-note saveNote"></p>
+    <p class="export-reminder">做完记得导出答案</p>
   </aside>
   <main>
     <div class="mobile-panel">
       <button class="mobnav" id="openNav" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span id="mobileSection">Python 基础</span></button>
       <div class="mprogress"><div class="meter" aria-hidden="true"><div class="fill"></div></div><span class="digits"><b id="mobileCount">0</b> / <span class="total">20</span></span></div>
-      <button class="moblink jumpReport">答案与导出<svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button>
+      <button class="export-button" type="button" data-export><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>导出答案</button>
     </div>
     <div id="questions"></div>
     <section id="summary" class="summary" tabindex="-1" aria-labelledby="summary-title">
       <div class="summaryHead"><h2 class="section-title" id="summary-title"><svg class="ic" aria-hidden="true"><use href="#i-sheet"/></svg>答案汇总</h2><span id="summaryCount">已选 0 题</span></div>
-      <p class="hint" id="summaryHint">选一项就会在这里显示，随时可以复制或导出。</p>
+      <p class="hint" id="summaryHint">选好后，点击「导出答案」下载 TXT 文件。</p>
       <div id="report" hidden>
-        <div class="summary-actions">
-          <button class="btn light" id="copyText"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>复制答案</button>
-          <button class="btn light" id="exportTxt"><svg class="ic" aria-hidden="true"><use href="#i-text"/></svg>导出 TXT</button>
-          <button class="btn" id="capture"><svg class="ic" aria-hidden="true"><use href="#i-shot"/></svg>截图模式</button>
-          <button class="btn" id="download"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>保存汇总长图</button>
-        </div>
-        <div id="copyNote" role="status" aria-live="polite" hidden></div>
-        <div id="manualCopy" hidden>
-          <label for="fallbackText">浏览器未能自动复制。请长按或全选下方文字复制。</label>
-          <textarea id="fallbackText" rows="7" readonly spellcheck="false"></textarea>
-        </div>
+        <button class="export-button" type="button" data-export><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>导出答案</button>
         <div class="answer-list" id="answerList"></div>
       </div>
       <details id="unfinished">
@@ -618,7 +570,6 @@ html{scroll-behavior:auto;overflow-anchor:none}
     </section>
 <div class="action-footer">
       <button class="text-btn" id="reset"><svg class="ic" aria-hidden="true"><use href="#i-restore"/></svg>清空重填</button>
-      <span class="footer-note saveNote"></span>
       <button class="text-btn" id="backTop">回到顶部<svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></button>
     </div>
   </main>
@@ -628,25 +579,17 @@ html{scroll-behavior:auto;overflow-anchor:none}
   <h2 id="navTitle" class="section-title">题目目录<button class="text-btn" id="closeNav" aria-label="关闭目录"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></h2>
   <p class="menuHint">点题号直接跳转。浅紫色表示已填，带字母的是追问。第 21–28 题选做。</p>
   <div id="menu"></div>
-  <div class="jump"><button class="btn light jumpReport">答案与导出<svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button></div>
 </dialog>
 <dialog id="confirmDialog" aria-labelledby="confirmTitle">
   <h2 id="confirmTitle">要清空这次填写的内容吗？</h2>
   <p>已选的答案和本机暂存的进度都会清空，清空后无法恢复。</p>
   <div class="buttons"><button id="cancelReset" class="btn" autofocus>保留答案</button><button id="confirmReset" class="btn primary">清空重填</button></div>
 </dialog>
-<dialog id="viewer" aria-label="答案汇总截图模式">
-  <div class="viewer-bar">
-    <button id="closeView" class="text-btn"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>退出截图</button>
-    <div id="flip"><button id="prevSheet" aria-label="上一张"><svg class="ic" aria-hidden="true"><use href="#i-prev"/></svg></button><output id="pageCount"></output><button id="nextSheet" aria-label="下一张"><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button></div>
-  </div>
-  <div id="sheetArea"><img alt="我的学前调查答案汇总" id="sheet"></div>
-  <div class="viewer-bar"><span id="viewHint" aria-live="polite"></span><button id="saveView" class="btn primary"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>保存汇总长图</button></div>
-</dialog>
+<div class="export-notice" id="exportNotice" role="status" aria-live="polite"></div>
 <span role="status" aria-live="polite" class="visually-hidden" id="status"></span>
 <script>
 'use strict';
-// 每个选项都包含问卷用语和便于截图的简写。第三项为 1 时与本题其余选项互斥。
+// 每个选项都包含问卷用语和汇总用的简写。第三项为 1 时与本题其余选项互斥。
 const sections=[
   ['Python 基础','code'],['开发实践','terminal'],['AI 使用经验','star'],['Agent 开发','bot'],['学习习惯','book'],
   ['代码与接口','code'],['Agent 判断','bot']
@@ -991,7 +934,7 @@ const all=(selector,base=document)=>Array.from(base.querySelectorAll(selector));
 const icon=name=>'<svg class="ic" aria-hidden="true"><use href="#i-'+name+'"/></svg>';
 const pad=n=>String(n).padStart(2,'0');
 const key='agent-learning-28-v6:'+location.pathname;
-const nav=byId('navDialog'), viewer=byId('viewer'), confirmBox=byId('confirmDialog');
+const nav=byId('navDialog'), confirmBox=byId('confirmDialog');
 const app=byId('questions');
 const lookup=new Map(questions.map(q=>[q.id,q]));
 const number=q=>parseInt(q.id,10);
@@ -999,8 +942,8 @@ const code=q=>pad(number(q))+(q.parent?q.id.slice(-1):'');
 const group=q=>Math.floor((number(q)-1)/4);
 const mainCount=coreCount;
 const folded=new Set();
-let state={},canStore=true;
-let path=[],missing=[],summaryRows=[];
+let state={};
+let path=[],missing=[];
 const answer=q=>state[q.id]||[];
 const done=q=>q.matrix?concepts.every((_,i)=>answer(q)[i]>=0):answer(q).length>0;
 const relevant=q=>!q.parent||(state[q.parent]||[]).includes(q.trigger);
@@ -1013,7 +956,7 @@ function rebuild(){
 }
 function load(){
   let saved;
-  try{saved=JSON.parse(localStorage.getItem(key));}catch(e){canStore=false;}
+  try{saved=JSON.parse(localStorage.getItem(key));}catch(e){return;}
   if(!saved||!saved.state)return;
   for(const q of practiceQs){
     const c=saved.certainty?.[q.id];
@@ -1038,8 +981,9 @@ function save(){
     const hasData=Object.values(state).some(a=>a.some(n=>n>=0));
     if(hasData)localStorage.setItem(key,JSON.stringify({state,certainty,folded:[...folded]}));
     else localStorage.removeItem(key);
-  }catch(e){canStore=false;}
-  all('.saveNote').forEach(el=>{el.innerHTML=icon('lock')+(canStore?'进度仅暂存在本机浏览器':'请在本页完成，进度不会保留');});
+  }catch(e){
+    byId('status').textContent='进度无法暂存，请在关闭网页前导出答案。';
+  }
 }
 function modal(box){box.showModal();}
 
@@ -1159,7 +1103,7 @@ function paint(q){
   });
 }
 
-// 每个主选项携带自己的追问及作答。页面、文本和截图使用同一份对应关系，避免多选时错配。
+// 每个主选项携带自己的追问及作答。汇总与导出使用同一份对应关系，避免多选时错配。
 let selectionGroups=[];
 function collectGroups(){
   const result=[];
@@ -1206,37 +1150,14 @@ function renderAnswers({q,items}){
   }
   return '<section class="review-block">'+heading+'<div class="recap-content">'+body+'</div></section>';
 }
-function makeImageRows(){
-  const data=[];
-  for(const {q,items} of selectionGroups){
-    const base={n:number(q),cap:q.label,code:code(q)};
-    if(q.advanced){
-      const parts=[items.map(it=>it.short).join('、')];
-      if(confidence(q))parts.push('把握程度 '+confidence(q));
-      data.push({...base,parts});
-    }else if(!items.some(it=>it.replies?.length)){
-      const parts=items.map(it=>it.short);
-      if(q.matrix&&!done(q))parts.push('已选 '+items.length+'/'+concepts.length+' 行');
-      data.push({...base,parts});
-    }else{
-      for(const it of items){
-        data.push({...base,parts:[it.full],detail:it.replies.length?{aspect:aspectFor(it.child),parts:it.replies}:null});
-      }
-    }
-  }
-  return data;
-}
 function buildSummary(){
-  byId('copyNote').hidden=true;
-  byId('manualCopy').hidden=true;
-  byId('fallbackText').value='';
   selectionGroups=collectGroups();
-  summaryRows=makeImageRows();
+  byId('exportNotice').textContent='';
   const count=selectionGroups.length;
   byId('report').hidden=!count;
   const {main,extras,advanced}=summaryCounts();
   byId('summaryCount').textContent='自评 '+main+' · 补充 '+extras+' · 进阶 '+advanced;
-  byId('summaryHint').textContent=count?'可以直接复制答案发给老师，也可以导出 TXT。点任意一项回到原题修改。':'勾选后即可复制答案或导出 TXT，没填完也可以。';
+  byId('summaryHint').textContent=count?'请把下载的 TXT 文件发给老师。':'选好后，点击「导出答案」下载 TXT 文件。';
   byId('answerList').innerHTML=selectionGroups.map(renderAnswers).join('');
   byId('unfinished').hidden=missing.length===0;
   byId('lack').textContent='还有 '+missing.length+' 道自评题未填完，展开查看题号';
@@ -1258,7 +1179,7 @@ function progress(){
   const {advanced,extras}=summaryCounts();
   byId('count').textContent=complete;
   byId('advancedCount').textContent=advanced+' / '+practiceQs.length;
-  byId('followCount').textContent=extras?'另有 '+extras+' 项补充回答':'补充问题选填，随时可导出';
+  byId('followCount').textContent=extras?'另有 '+extras+' 项补充回答':'追问可以跳过';
   const meter=document.querySelector('[role=progressbar]');
   meter.setAttribute('aria-valuemax',mainCount);
   meter.setAttribute('aria-valuenow',complete);
@@ -1354,7 +1275,7 @@ function showMenu(){
   chooser();
 }
 let currentId='';
-all('.openAllNav, #openNav').forEach(btn=>btn.onclick=showMenu);
+byId('openNav').onclick=showMenu;
 byId('closeNav').onclick=()=>nav.close();
 all('.jumpReport').forEach(btn=>btn.onclick=()=>go(byId('summary')));
 document.addEventListener('click',e=>{
@@ -1415,218 +1336,38 @@ function answerText(){
   if(skipped.length)output.push('','未作答的进阶题  '+skipped.join('、'));
   return output.join('\r\n');
 }
-function showCopyNote(message){
-  const info=byId('copyNote');info.textContent=message;info.hidden=false;
+let noticeTimer;
+function notifyExport(text){
+  const tip=byId('exportNotice');
+  clearTimeout(noticeTimer);
+  tip.textContent=text;
+  noticeTimer=setTimeout(()=>{tip.textContent='';},3200);
 }
-function manual(text){
-  byId('manualCopy').hidden=false;
-  const field=byId('fallbackText');field.value=text;field.focus({preventScroll:true});field.select();
-  field.setSelectionRange(0,field.value.length);
-}
-byId('copyText').onclick=async()=>{
-  if(!summaryRows.length)return;
-  const text=answerText();
-  byId('copyNote').hidden=byId('manualCopy').hidden=true;
-  let copied=false;
-  try{
-    if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);copied=true;}
-  }catch(e){}
-  if(text!==answerText())return;
-  if(!copied){
-    const temp=document.createElement('textarea');
-    temp.readOnly=true;temp.value=text;
-    temp.style.cssText='position:fixed;left:0;top:0;opacity:0;height:1px;width:1px;font-size:16px';
-    document.body.appendChild(temp);
-    try{temp.focus({preventScroll:true});temp.select();temp.setSelectionRange(0,text.length);copied=document.execCommand('copy');}catch(e){}
-    temp.remove();byId('copyText').focus({preventScroll:true});
+function exportAnswerText(){
+  if(!selectionGroups.length){
+    notifyExport('先选一项，就可以导出答案了。');
+    return;
   }
-  if(copied)showCopyNote('答案已复制，可以直接粘贴发给老师。');else manual(text);
-};
-byId('exportTxt').onclick=()=>{
-  if(!summaryRows.length)return;
-  const text=answerText();
   const link=document.createElement('a');
   let url;
   try{
-    if(!('download' in link))return manual(text);
-    const file=new Blob(['\ufeff',text],{type:'text/plain;charset=utf-8'});
+    if(!('download' in link))throw Error('download unavailable');
+    const file=new Blob(['\ufeff',answerText()],{type:'text/plain;charset=utf-8'});
     url=URL.createObjectURL(file);
-    link.href=url;link.download='AI Agent 开发-学前调查答案.txt';
-    document.body.appendChild(link);link.click();
-    showCopyNote('已请求下载 TXT 文件。若浏览器未保存，请点“复制答案”。');
-  }catch(e){manual(text);}
-  finally{link.remove();if(url)setTimeout(()=>URL.revokeObjectURL(url),60000);}
-};
-// 截图和下载共用同一组简写，逐项实测文字宽度，换行时保留所有内容。
-const fontFamily='"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",Arial,sans-serif';
-const font=(px,bold=false)=>(bold?'bold ':'normal ')+px+'px '+fontFamily;
-const measure=document.createElement('canvas').getContext('2d');
-function breakLines(parts,maxWidth){
-  const result=[];
-  let line='';
-  for(const part of parts){
-    const proposed=line?line+' · '+part:part;
-    if(measure.measureText(proposed).width<=maxWidth){line=proposed;continue;}
-    if(line)result.push(line);
-    line='';
-    for(const ch of part){
-      if(line&&measure.measureText(line+ch).width>maxWidth){
-        result.push(line);line='';
-      }
-      line+=ch;
-    }
-  }
-  if(line)result.push(line);
-  return result;
-}
-function sheetLayout(w,mode){
-  const mobile=w<520, compact=mode==='compact';
-  const size=mobile?(compact?12:13):(compact?14:16);
-  const padX=mobile?10:20, titleSize=mobile?(w<345?15:17):20;
-  const top=mobile?68:76, bottom=mobile?10:13;
-  const numX=padX, labelX=numX+(mobile?30:38);
-  measure.font=font(size,true);
-  const labelWidth=Math.ceil(Math.max(...summaryRows.map(r=>measure.measureText(r.cap).width)));
-  const textX=labelX+labelWidth+(mobile?8:18);
-  const lineHeight=Math.ceil(size*1.42), gap=compact?9:(mobile?14:18);
-  const detailIndent=mobile?14:19, subsize=mobile?size:size-1;
-  const data=summaryRows.map(r=>{
-    measure.font=font(size,!!r.detail);
-    const lines=breakLines(r.parts,w-textX-padX-2);
-    measure.font=font(subsize);
-    const detailLines=r.detail?breakLines(r.detail.parts.map((part,i)=>i||!r.detail.aspect?part:r.detail.aspect+'  '+part),w-textX-padX-detailIndent-3):[];
-    // 整个选项连同补充回答占一行，分页时也不拆开。
-    return {...r,lines,detailLines,h:(lines.length+detailLines.length)*lineHeight+gap+(detailLines.length?4:0)};
-  });
-  return {w,top,bottom,padX,titleSize,numX,labelX,textX,size,lineHeight,gap,data,detailIndent,subsize};
-}
-function fitSheets(w,height){
-  let layout=sheetLayout(w,'normal');
-  const calcHeight=l=>l.top+l.bottom+l.data.reduce((sum,r)=>sum+r.h,0);
-  if(calcHeight(layout)>height){
-    const compact=sheetLayout(w,'compact');
-    if(calcHeight(compact)<=height)layout=compact;
-    else if(calcHeight(layout)>height*1.88)layout=compact;
-  }
-  const available=height-layout.top-layout.bottom;
-  // 使用动态规划，首先减少截图数量，再尽量让每个追问与主问题同页、各页留白相近。
-  const data=layout.data, best=Array(data.length+1);
-  best[data.length]={cost:0,pages:[]};
-  for(let i=data.length-1;i>=0;i--){
-    let used=0;
-    for(let j=i;j<data.length;j++){
-      used+=data[j].h;
-      if(used>available&&j>i)break;
-      const split=data[j+1]&&data[j+1].n===data[j].n;
-      const cost=1e9+(split?1e6:0)+Math.pow(1-used/Math.max(1,available),2)+best[j+1].cost;
-      if(!best[i]||cost<best[i].cost)best[i]={cost,pages:[data.slice(i,j+1),...best[j+1].pages]};
-    }
-  }
-  return {layout,pages:best[0].pages};
-}
-function draw(layout,data,page,total,ratio){
-  const {w,top,bottom,padX,numX,labelX,textX,size,lineHeight,gap,titleSize}=layout;
-  const height=top+bottom+data.reduce((n,r)=>n+r.h,0);
-  const cvs=document.createElement('canvas');
-  cvs.width=w*ratio;cvs.height=height*ratio;
-  const c=cvs.getContext('2d');
-  c.scale(ratio,ratio);c.fillStyle='#fff';c.fillRect(0,0,w,height);
-  c.fillStyle='#e8ebff';c.fillRect(0,0,w,top);
-  c.fillStyle='#5155db';c.fillRect(0,0,5,top);
-  c.textBaseline='middle';
-  const print=(txt,x,y,px,bold,color)=>{
-    c.font=font(px,bold);c.fillStyle=color;c.fillText(txt,x,y);
-  };
-  print('AI Agent 开发 · 学前小调查',padX+4,top/2-10,titleSize,true,'#1c2852');
-  const counts=summaryCounts();
-  const subtitle='自评 '+counts.main+'/20  ·  补充 '+counts.extras+' 项  ·  进阶 '+counts.advanced+'/8'+(missing.length?'  ·  部分填写':'');
-  print(subtitle,padX+4,top/2+14,w<520?11:13,false,'#525f82');
-  c.textAlign='right';
-  print(total===1?'答案汇总':(page+1)+' / '+total+' 张',w-padX-2,top/2-10,w<520?12:14,true,'#4748cb');
-  c.textAlign='left';
-  let y=top,prior=null;
-  const {detailIndent,subsize}=layout;
-  for(const r of data){
-    const first=prior!==r.n;
-    if(Math.floor((r.n-1)/4)%2===1){c.fillStyle='#f6f7fe';c.fillRect(0,y,w,r.h);}
-    const start=first?padX:textX;
-    if(prior!==null){c.fillStyle='#e4e8f1';c.fillRect(start,y,w-start-padX,1);}
-    const baseline=y+gap/2+lineHeight/2+1;
-    if(first){
-      print(r.code,numX,baseline,size-1,true,'#5153cc');
-      print(r.cap,labelX,baseline,size,true,'#1e2a4b');
-    }
-    r.lines.forEach((line,j)=>print(line,textX,baseline+j*lineHeight,size,!!r.detail,'#334362'));
-    if(r.detail){
-      const base=baseline+r.lines.length*lineHeight+4;
-      c.beginPath();c.strokeStyle='#8994dc';c.lineWidth=1.2;
-      c.moveTo(textX+2,base-lineHeight*.64);c.lineTo(textX+2,base-4);
-      c.quadraticCurveTo(textX+2,base-1,textX+6,base-1);c.lineTo(textX+detailIndent-4,base-1);c.stroke();
-      r.detailLines.forEach((line,j)=>print(line,textX+detailIndent,base+j*lineHeight,subsize,false,'#4c5886'));
-    }
-    y+=r.h;prior=r.n;
-  }
-  return cvs.toDataURL('image/png');
-}
-const area=byId('sheetArea'), img=byId('sheet');
-let preview=null, pageIndex=0;
-function renderPage(){
-  if(!preview)return;
-  const {layout,pages}=preview;
-  const total=pages.length;
-  pageIndex=Math.max(0,Math.min(total-1,pageIndex));
-  byId('flip').hidden=total===1;
-  byId('prevSheet').disabled=pageIndex===0;
-  byId('nextSheet').disabled=pageIndex===total-1;
-  byId('pageCount').textContent=(pageIndex+1)+' / '+total;
-  const chunk=pages[pageIndex];
-  img.width=layout.w;
-  img.alt='学前调查汇总，第 '+chunk[0].code+' 到 '+chunk[chunk.length-1].code+' 题';
-  img.src=draw(layout,chunk,pageIndex,total,3);
-  byId('viewHint').textContent=total>1?'请逐张截图，共 '+total+' 张。':'请截图发给老师。';
-  area.scrollTop=0;
-}
-function layoutViewer(){
-  const w=Math.min(area.clientWidth,940);
-  if(w<1)return;
-  preview=fitSheets(w,area.clientHeight-3);
-  renderPage();
-}
-byId('capture').onclick=()=>{
-  if(!summaryRows.length)return;
-  pageIndex=0;modal(viewer);layoutViewer();
-};
-byId('closeView').onclick=()=>viewer.close();
-viewer.addEventListener('close',()=>{preview=null;img.removeAttribute('src');});
-byId('prevSheet').onclick=()=>{pageIndex--;renderPage();};
-byId('nextSheet').onclick=()=>{pageIndex++;renderPage();};
-viewer.addEventListener('keydown',e=>{
-  if(!preview)return;
-  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();pageIndex+=e.key==='ArrowLeft'?-1:1;renderPage();}
-});
-let resizeTimer;
-window.addEventListener('resize',()=>{
-  updateSection();
-  clearTimeout(resizeTimer);
-  resizeTimer=setTimeout(()=>{if(viewer.open&&preview)layoutViewer();},100);
-});
-function downloadImage(){
-  if(!summaryRows.length)return;
-  const layout=sheetLayout(540,'normal');
-  const h=layout.top+layout.bottom+layout.data.reduce((n,r)=>n+r.h,0);
-  const scale=Math.max(1,Math.min(3,Math.floor(Math.sqrt(15000000/(h*layout.w))),Math.floor(15800/h)));
-  const url=draw(layout,layout.data,0,1,scale);
-  const a=document.createElement('a');
-  a.href=url;a.download='AI Agent 开发-学前调查汇总.png';
-  document.body.appendChild(a);a.click();a.remove();
-  if(navigator.maxTouchPoints>0||!('download' in a)){
-    if(!viewer.open)modal(viewer);
-    preview=null;byId('flip').hidden=true;img.width=540;img.src=url;img.alt='学前调查汇总图，自评 '+summaryCounts().main+' 题，进阶 '+summaryCounts().advanced+' 题';
-    byId('viewHint').textContent='未下载时，可长按图片保存。';area.scrollTop=0;
+    link.href=url;
+    link.download='AI Agent 开发-学前调查答案.txt';
+    document.body.appendChild(link);
+    link.click();
+    byId('status').textContent='已请求下载 TXT 答卷。';
+  }catch(e){
+    notifyExport('下载未开始，请检查浏览器的下载权限后重试。');
+  }finally{
+    link.remove();
+    if(url)setTimeout(()=>URL.revokeObjectURL(url),60000);
   }
 }
-byId('download').onclick=downloadImage;
-byId('saveView').onclick=downloadImage;
+all('[data-export]').forEach(button=>button.addEventListener('click',exportAnswerText));
+window.addEventListener('resize',updateSection);
 </script>
 </body>
 </html>
