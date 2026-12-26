@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f6fa">
 <meta name="referrer" content="no-referrer">
-<title>AI Agent 开发 · 学前小调查 V6</title>
+<title>AI Agent 开发 · 学前小调查 V7</title>
 <style>
 :root{
   --ink:#192442;--muted:#62708b;--brand:#4748d9;--accent:#5053e6;--soft:#eff0ff;
@@ -371,14 +371,10 @@ html{scroll-behavior:auto;overflow-anchor:none}
 }
 @media(max-width:360px){.sample-code code,.case-lines.literal dd{font-size:12px}}
 
-/* 进阶选做的进度独立显示。 */
+/* 独立作答区 */
 .nav-item{padding-top:10px;padding-bottom:10px}
-.opt-nav{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin:7px 0 0;padding:13px 11px 1px;text-align:left;color:#626e8a;font-size:13px;font-weight:550}
-.opt-nav span{font:600 13px "Segoe UI",Arial,sans-serif;color:#5965a0}
 .groupTitle .opt-badge{font-size:12px;font-weight:500;background:#e6ecfb;padding:2px 8px;border-radius:5px;color:#485b96}
 .practice-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 5px 16px;color:#515f7f;font-size:14px;line-height:1.7}
-.practice-intro .jumpReport{font-size:13px;color:var(--brand);flex-shrink:0;align-items:center;display:flex;gap:4px;padding:6px 0}
-.practice-intro .jumpReport .ic{width:15px;height:15px}
 .question.practice .choices{grid-template-columns:1fr;gap:8px;margin-top:0}
 .practice .option{min-height:45px;padding:10px 14px;align-items:flex-start;gap:11px;font-size:15px;overflow-wrap:anywhere}
 .practice .box{margin-top:3px}
@@ -388,7 +384,6 @@ html{scroll-behavior:auto;overflow-anchor:none}
 .practice .exclusive.selected{background:#f2f3ff;border-style:solid;color:var(--brand)}
 .certainty{margin-top:15px;padding-top:13px;display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;border-top:1px solid #edf0f6}
 .certainty .prompt{font-size:14px;color:#4c5a79}
-.certainty .prompt small{font-size:12px;margin-left:7px;color:#687793}
 .cert-buttons{display:flex;gap:6px;flex-wrap:wrap}
 .cert-buttons button{background:white;border:1px solid #dce1ef;color:#526281;padding:6px 13px;border-radius:8px;font-size:13px;touch-action:manipulation}
 .cert-buttons button:hover{border-color:#adb3e2}
@@ -404,7 +399,6 @@ html{scroll-behavior:auto;overflow-anchor:none}
   .panel{padding-top:16px;padding-bottom:11px}
   .navs{gap:3px}
   .nav-item{padding-top:8px;padding-bottom:8px}
-  .opt-nav{margin-top:3px;padding-top:9px}
 }
 @media(max-width:680px){
   .practice .option{font-size:14px;gap:8px;padding:10px 11px}
@@ -412,7 +406,6 @@ html{scroll-behavior:auto;overflow-anchor:none}
   .practice .box{margin-top:2px}
   .practice .exclusive{font-size:13px}
   .practice-intro{display:block;font-size:13px;padding:0 3px 9px}
-  .practice-intro .jumpReport{margin-top:2px}
   .practice .qhead{gap:7px}
   .certainty{margin-top:13px;padding-top:10px;gap:8px}
   .certainty .prompt{font-size:13px}
@@ -454,6 +447,106 @@ html{scroll-behavior:auto;overflow-anchor:none}
   .mobile-panel .export-button{padding:8px 10px}
   .mobile-panel .export-button .ic{display:none}
 }
+
+/* 必答进度和遗漏定位 */
+.sidebar .meter{margin:10px 0 5px}
+.progress-detail{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:0 0 10px;color:#5d6b85}
+#followCount{margin:0;font-size:13px;color:#586580}
+.review-gaps{display:inline-flex;align-items:center;justify-content:center;min-height:32px;gap:1px;color:#4149bf;font-weight:600;font-size:13px;white-space:nowrap;border-radius:7px}
+.review-gaps .ic{width:15px;height:15px}
+.review-gaps:not(:disabled):hover{background:#f1f2fe}
+.review-gaps:disabled{opacity:1;color:#137568}
+.review-gaps:disabled .ic{display:none}
+.sidebar .navs{gap:3px}
+.sidebar .nav-item{padding-top:9px;padding-bottom:9px;min-height:37px}
+.nav-item.needs-detail small{color:#885112}
+.nav-divider{height:1px;background:var(--line);margin:6px 6px}
+.groupTitle .opt-badge{color:#414a92;font-weight:550}
+.practice-intro{margin:0 0 14px;display:block;background:#edf1ff;border-left:3px solid #777ce6;border-radius:3px 11px 11px 3px;padding:12px 17px;color:#455475;line-height:1.75}
+.practice-intro strong{display:block;font-size:15px;color:#363f9e;margin-bottom:3px}
+.case-instruction{color:#556180;display:block;font-size:13px;margin:11px 0}
+.practice .choices{display:grid}
+.practice .unknowns{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin-top:3px}
+.practice .unknowns .option{flex:1 1 auto;min-height:41px;align-items:center;justify-content:center;padding:8px 10px;gap:7px;font-size:14px;border-radius:9px}
+.practice .unknowns .box{margin-top:0;width:16px;height:16px}
+.practice .unknowns .box .ic{width:12px;height:12px}
+.concept-row.flash,.group.flash .practice-intro{animation:found 1.1s ease-out;border-radius:8px}
+.concept-row.miss .concept{color:#9a4d16}
+.concept-row.miss .concept::after{color:#9a4d16}
+.child-pending{font-size:13px;color:#885112;margin-left:8px;font-weight:500}
+.fold .noreply.pending{color:#945315}
+#gaps{width:476px;max-height:88vh;max-height:88dvh;padding:0;border-radius:19px;overflow:hidden}
+#gaps[open]{display:flex;flex-direction:column}
+.gap-header{padding:21px 24px 0}
+.gap-title-row{display:flex;align-items:center;justify-content:space-between;gap:9px}
+#gapTitle{font-size:20px;line-height:1.5;font-weight:650}
+#dismissGaps{min-width:38px;min-height:38px;margin:-5px -7px -5px 0;border-radius:50%}
+#dismissGaps:hover{background:#f2f4ff}
+#dismissGaps .ic{width:19px;height:19px}
+#gapHelp{font-size:14px;color:#53617c;line-height:1.7;margin:9px 0 0}
+#gapList{min-height:0;overflow:auto;overscroll-behavior:contain;padding:17px 24px 4px}
+.gap-group+.gap-group{margin-top:15px}
+.gap-group h3{font-size:13px;color:#53617c;margin:0 0 8px;font-weight:550}
+.gap-items{display:flex;flex-wrap:wrap;gap:7px}
+.gap-items button,#missing .gap-items button{font-size:14px;padding:7px 10px;min-height:39px;min-width:43px;border-radius:9px;border:1px solid #d7deee;line-height:1.4;color:#4049b5;background:#fafbff;font-weight:550;touch-action:manipulation}
+.gap-items button:hover,#missing .gap-items button:hover{background:#eeeefe;border-color:#979dea}
+#missing{display:block}
+.gap-footer{padding:16px 24px 22px}
+.gap-footer .btn{width:100%;gap:7px}
+.gap-footer .ic{width:16px;height:16px}
+@media(min-width:861px) and (max-height:760px){
+  .sidebar{top:12px;max-height:calc(100vh - 24px)}
+  .sidebar .panel{display:flex;flex-direction:column;max-height:calc(100vh - 60px)}
+  .sidebar .navs{min-height:0;overflow-y:auto;scrollbar-width:thin}
+  .sidebar .nav-item{padding-top:7px;padding-bottom:7px}
+}
+@media(max-width:860px){
+  .mprogress{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;align-items:center}
+  .mprogress .meter{grid-row:1/3}
+  .mprogress .digits,.mprogress .review-gaps{grid-column:2;justify-self:center}
+  .mprogress .review-gaps{font-size:12px;min-height:20px;line-height:1.25}
+  .mprogress .digits{line-height:1.25}
+  .mprogress .review-gaps .ic{width:13px;height:13px}
+  .mobile-panel{gap:11px}
+  .mobnav{min-width:0;flex-shrink:1}
+  #mobileSection{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+}
+@media(max-width:680px){
+  #gaps{border-radius:16px}
+  .gap-header{padding:18px 16px 0}
+  #gapTitle{font-size:18px}
+  #gapHelp{font-size:13px}
+  #gapList{padding:14px 16px 4px}
+  .gap-footer{padding:14px 16px 17px}
+  .practice-intro{font-size:13px;padding:11px 13px}
+  .practice-intro strong{font-size:14px}
+  .practice .unknowns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .practice .unknowns:has(.option:nth-child(4)){grid-template-columns:1fr 1fr}
+  .practice .unknowns .option{min-height:44px;font-size:12px;padding:6px 4px;line-height:1.4;text-align:center;gap:4px}
+  .practice .unknowns .box{display:none}
+  .practice .unknowns .selected{border:1px solid var(--accent);background:#e9eaff;font-weight:600}
+  .practice .unknowns .selected span:last-child::before{content:"✓ ";font-weight:650}
+  .mprogress{flex:1 0 71px}
+  .mobile-panel{gap:9px}
+  .case-instruction{font-size:12px;margin:9px 0}
+}
+@media(max-width:385px){
+  .mprogress{display:flex;flex-direction:column;gap:1px;justify-content:center;flex:0 0 68px}
+  .mprogress .meter{display:none}
+  .mobile-panel{justify-content:space-between;gap:6px;padding-left:11px;padding-right:11px}
+  .mobnav{font-size:13px;gap:4px}
+  .mobnav .ic{width:15px;height:15px}
+  .mobile-panel .export-button{padding:7px 10px}
+  .mobile-panel .export-button .ic{display:none}
+  .gap-items button,#missing .gap-items button{min-width:39px;padding:6px 9px}
+}
+@media(max-height:410px){
+  .gap-header{padding-top:10px}
+  #gapHelp{margin-top:3px;line-height:1.4}
+  #gapList{padding-top:8px}
+  .gap-footer{padding-top:8px;padding-bottom:10px}
+}
+
 </style>
 </head>
 <body>
@@ -464,6 +557,8 @@ html{scroll-behavior:auto;overflow-anchor:none}
   <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M9 9l4 12 2.2-5.8L21 13zM16 16l5 5M9 2v3M2 9h3M4 4l2 2M13 6l2-2M4 15l2-2"/></symbol>
   <symbol id="i-code" viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></symbol>
   <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M6 9l3 3-3 3M12 15h5"/></symbol>
+  <symbol id="i-data" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></symbol>
+  <symbol id="i-stack" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M10 3.5C11.4 10 12.5 11 19 12.5 12.5 14 11.4 15 10 21.5 8.5 15 7.5 14 1 12.5 7.5 11 8.5 10 10 3.5ZM19 2v6M16 5h6"/></symbol>
   <symbol id="i-bot" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="4"/><path d="M12 3v4M10 3h2M8.5 12v3M15.5 12v3M1 12v3M23 12v3"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></symbol>
@@ -481,11 +576,11 @@ html{scroll-behavior:auto;overflow-anchor:none}
 <header class="hero" id="top">
   <div class="hero-text">
     <h1><span class="agent">AI Agent</span> 开发<span class="mark">学前小调查<svg aria-hidden="true" viewBox="0 0 215 14" preserveAspectRatio="none"><path fill="#ffd563" d="M2 8C38 1 176-3 211 4q9 4-3 7C138 7 49 11 5 14Q-3 14 2 8"/></svg></span></h1>
-    <p>前 20 题按实际经历选，追问可以跳过。<br>最后 8 题读代码、看记录，量力选做。全程不打分。</p>
+    <p>36 道主问题和出现的追问都要回答。<br>不会就如实选，不用猜。答完请导出 TXT 发给老师。</p>
     <div class="meta">
       <span><svg class="ic" aria-hidden="true"><use href="#i-sheet"/></svg>20 道自评</span>
-      <span><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg>8 道选做</span>
-      <span><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>随时可导出</span>
+      <span><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg>16 道情境题</span>
+      <span><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg>不打分</span>
     </div>
   </div>
   <svg class="hero-art" viewBox="0 0 372 214" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -541,8 +636,9 @@ html{scroll-behavior:auto;overflow-anchor:none}
   <aside class="sidebar">
     <div class="panel">
       <div class="progress">
-        <div class="progress-top">自评进度<span class="digits"><b id="count">0</b> / <span class="total">20</span></span></div>
-        <p id="followCount">20 道自评，补充项选填</p><div class="meter" role="progressbar" aria-label="自评已填题数" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><div class="fill"></div></div>
+        <div class="progress-top">主问题进度<span class="digits"><b id="count">0</b> / <span class="total">36</span></span></div>
+        <div class="meter" role="progressbar" aria-label="主问题已填题数" aria-valuemin="0" aria-valuemax="36" aria-valuenow="0"><div class="fill"></div></div>
+        <div class="progress-detail"><span id="followCount">暂无追问</span><button class="review-gaps" data-review type="button" aria-haspopup="dialog"><span>待填 36 项</span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button></div>
       </div>
       <nav class="navs" aria-label="调查目录"></nav>
       <button id="exportTxt" class="export-button" type="button" data-export><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>导出答案</button>
@@ -552,13 +648,17 @@ html{scroll-behavior:auto;overflow-anchor:none}
   <main>
     <div class="mobile-panel">
       <button class="mobnav" id="openNav" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span id="mobileSection">Python 基础</span></button>
-      <div class="mprogress"><div class="meter" aria-hidden="true"><div class="fill"></div></div><span class="digits"><b id="mobileCount">0</b> / <span class="total">20</span></span></div>
+      <div class="mprogress">
+        <div class="meter" aria-hidden="true"><div class="fill"></div></div>
+        <span class="digits"><b id="mobileCount">0</b> / <span class="total">36</span></span>
+        <button class="review-gaps" data-review type="button" aria-haspopup="dialog"><span>待填 36 项</span><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
+      </div>
       <button class="export-button" type="button" data-export><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>导出答案</button>
     </div>
     <div id="questions"></div>
     <section id="summary" class="summary" tabindex="-1" aria-labelledby="summary-title">
-      <div class="summaryHead"><h2 class="section-title" id="summary-title"><svg class="ic" aria-hidden="true"><use href="#i-sheet"/></svg>答案汇总</h2><span id="summaryCount">已选 0 题</span></div>
-      <p class="hint" id="summaryHint">选好后，点击「导出答案」下载 TXT 文件。</p>
+      <div class="summaryHead"><h2 class="section-title" id="summary-title"><svg class="ic" aria-hidden="true"><use href="#i-sheet"/></svg>答案汇总</h2><span id="summaryCount">主问题 0/36</span></div>
+      <p class="hint" id="summaryHint">完成全部题目后即可导出 TXT 文件。</p>
       <div id="report" hidden>
         <button class="export-button" type="button" data-export><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg>导出答案</button>
         <div class="answer-list" id="answerList"></div>
@@ -577,8 +677,21 @@ html{scroll-behavior:auto;overflow-anchor:none}
 </div>
 <dialog id="navDialog" aria-labelledby="navTitle">
   <h2 id="navTitle" class="section-title">题目目录<button class="text-btn" id="closeNav" aria-label="关闭目录"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></h2>
-  <p class="menuHint">点题号直接跳转。浅紫色表示已填，带字母的是追问。第 21–28 题选做。</p>
+  <p class="menuHint">点题号直接跳转。浅紫色表示已填，带字母的是追问。请完成所有主问题和出现的追问。</p>
   <div id="menu"></div>
+</dialog>
+<dialog id="gaps" aria-labelledby="gapTitle" aria-describedby="gapHelp">
+  <div class="gap-header">
+    <div class="gap-title-row">
+      <h2 id="gapTitle">还有未完成的题目</h2>
+      <button type="button" class="text-btn" id="dismissGaps" aria-label="关闭提醒"><svg aria-hidden="true" class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <p id="gapHelp">点题号就能回到原题。不会也可以如实选择，全部填完后就能导出。</p>
+  </div>
+  <div id="gapList"></div>
+  <div class="gap-footer">
+    <button class="btn primary" id="fillNext" type="button" autofocus>去补充填写<svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button>
+  </div>
 </dialog>
 <dialog id="confirmDialog" aria-labelledby="confirmTitle">
   <h2 id="confirmTitle">要清空这次填写的内容吗？</h2>
@@ -592,7 +705,7 @@ html{scroll-behavior:auto;overflow-anchor:none}
 // 每个选项都包含问卷用语和汇总用的简写。第三项为 1 时与本题其余选项互斥。
 const sections=[
   ['Python 基础','code'],['开发实践','terminal'],['AI 使用经验','star'],['Agent 开发','bot'],['学习习惯','book'],
-  ['代码与接口','code'],['Agent 判断','bot']
+  ['代码与接口','code'],['Agent 判断','bot'],['前后端与数据库','data'],['数据结构与逻辑','stack']
 ];
 const concepts=[
   ['大语言模型','LLM','大模型'],['提示词','Prompt','提示词'],['应用程序接口','API','API'],
@@ -608,7 +721,7 @@ const mainQs=[
     ['写带参数和返回值的函数','函数传参与返回'],
     ['读取文件，把结果写进文件','文件读写'],
     ['写一个类，再创建它的实例','类和实例'],
-    ['这些我暂时都需要看例子','都需要参考示例',1]
+    ['这些我暂时都不会独立写','暂时不会独立写',1]
   ]},
   {id:'2',title:'以前用 Python 做过哪些东西？',label:'做过的程序',hint:'课上练习、跟着教程做的、和 AI 一起完成的都算。',options:[
     ['算平均分、做单位换算之类的小程序','计算小程序'],
@@ -620,7 +733,7 @@ const mainQs=[
     ['做过上面没列到的程序','其他程序'],
     ['暂时没有，或已经记不清了','没做过或记不清',1]
   ]},
-  {id:'3',title:'读别人的代码时，你能独立做哪些事？',label:'阅读与修改',hint:'假设有一段统计成绩的代码。你可以查资料，先不请别人或 AI 代写。',options:[
+  {id:'3',title:'读别人的代码时，你能独立做哪些事？',label:'阅读与修改',hint:'假设有一段统计成绩的代码。可以看教材和笔记，按你能独立完成的情况选。',options:[
     ['找到输入数据和输出结果的位置','找出输入输出'],
     ['把原来的成绩换成另一组数据','替换输入数据'],
     ['把及格线从 60 分改成 70 分','修改阈值'],
@@ -628,7 +741,7 @@ const mainQs=[
     ['增加一项统计，比如最高分','增加统计项'],
     ['把重复的计算整理成一个函数','抽出重复逻辑'],
     ['换几组数据，检查修改后算得对不对','换数据验证'],
-    ['这些我都需要有人带着做','都需要带着做',1]
+    ['这些我暂时都无法独立完成','暂时无法独立完成',1]
   ]},
   {id:'4',title:'写完一个小程序，你试过哪些方法检查它？',label:'验证程序',hint:'比如写了个算平均分的程序，回想你实际做过的检查。',options:[
     ['看能不能运行，有没有报错','看运行和报错'],
@@ -713,7 +826,7 @@ const mainQs=[
     ['忘了名称','用过，名称忘了'],['没用过','未用过',1]
   ]},
   {id:'13',title:'这些词，你有多熟悉？',label:'概念熟悉度',matrix:true,
-    hint:'每行选一项。第一次见到的词就选“没听过”。'},
+    hint:'每行都要选一项。第一次见到的词可以选“没听过”。'},
   {id:'14',title:'你用 AI 时，见过它实际完成哪些操作？',label:'见过的操作',hint:'比如你问它今天的天气，看到它先去搜索，再给出回答。',options:[
     ['搜索网页，并给出能点开的来源','联网搜索并附来源'],
     ['读我上传的文件，再回答问题','读上传文件'],
@@ -794,10 +907,18 @@ const practiceSet=[
   {"id":"25","label":"对话上下文","title":"用户说“那西区呢”，模型能接上哪些信息？","hint":"模型每次只读取本轮请求。应用在本地保存完整记录，发给模型的只有下面的摘要和新消息。","rows":[["本地原话","帮我查周六下午 3 点东区的两人自习室。"],["发出的摘要","正在查周六东区的两人自习室。"],["新消息","那西区呢？"]],"claims":["从本轮请求能判断用户接下来想查西区","摘要里保留了人数和星期几","沿用上一轮的 API Key，就能让模型读到本地原话里的时间","在摘要里补上“下午 3 点”，就能补齐漏掉的时间信息"]},
   {"id":"26","label":"工具结果配对","title":"两个查询并行执行，返回顺序变了怎么办？","hint":"两条工具调用并行执行。每条结果都带有对应的调用编号。下面是按发生时间排列的记录。","rows":[["发出 · t1","查询东区空位"],["发出 · t2","查询西区空位"],["返回 · t2","空位数为 0"],["返回 · t1","空位数为 3"]],"claims":["刚收到 t2 的结果时，西区查询已经完成，东区还在等结果","等两条都返回后，按到达顺序依次配给东区、西区，就能正确配对","按调用编号配对，东区有 3 个空位，西区没有空位","这些返回值能说明查到的空位数，但不能证明已经替用户留了座位"]},
   {"id":"27","label":"检索与证据","title":"回答附了引用，这两段资料能支持它吗？","hint":"同学问“A 馆周日晚上 8 点半还能进去吗？”助手只检索到下面两段资料。根据现有内容，哪些判断成立？","rows":[["片段 1","A 馆周一至周五开放至 22:00。"],["片段 2","B 馆周日开放时间为 08:00 至 21:00。"],["助手回复","可以，A 馆周日开放至 21:00。依据是片段 2。"]],"claims":["片段 1 没提周日，可以据此判断 A 馆周日闭馆","如果系统只检查“引用里有没有 21:00”，这条回答会通过检查","可以断定整套资料里都没有 A 馆周日的开放时间","需要继续查找同时适用于 A 馆和周日的规定"]},
-  {"id":"28","label":"超时与重试","title":"预约请求超时后，哪些判断成立？","hint":"用户只想订一个座位。服务按请求编号去重，同一编号、相同内容重复提交，最多生成一笔订单。不同编号会被当成不同请求。","rows":[["首次提交","编号 R17，东区，周六 15 点，1 个座位。"],["等待结果","客户端等了 5 秒后超时，没收到回执。"],["可用操作","可以按请求编号查询订单状态，也可以重新提交。"]],"claims":["服务端可能已经订好，只是回执没有及时到达","把编号改成 R18 再提交，比沿用 R17 更能避免重复下单","可以先查 R17 的状态，需要重试时沿用 R17 和原来的内容","服务会按编号去重，因此客户端不再需要限制重试次数"]}
+  {"id":"28","label":"超时与重试","title":"预约请求超时后，哪些判断成立？","hint":"用户只想订一个座位。服务按请求编号去重，同一编号、相同内容重复提交，最多生成一笔订单。不同编号会被当成不同请求。","rows":[["首次提交","编号 R17，东区，周六 15 点，1 个座位。"],["等待结果","客户端等了 5 秒后超时，没收到回执。"],["可用操作","可以按请求编号查询订单状态，也可以重新提交。"]],"claims":["服务端可能已经订好，只是回执没有及时到达","把编号改成 R18 再提交，比沿用 R17 更能避免重复下单","可以先查 R17 的状态，需要重试时沿用 R17 和原来的内容","服务会按编号去重，因此客户端不再需要限制重试次数"]},
+  {"id":"29","label":"前后端分工","title":"在网页上点“登录”，前端和后端分别做了什么？","hint":"学校的预约网站采用下面的登录流程。根据记录，选出所有成立的说法。","rows":[["浏览器","检查学号有没有填，再把学号和密码发给服务器。"],["服务器","核对账号信息，返回登录结果。"],["前端页面","根据返回结果，进入个人主页或提示登录失败。"]],"claims":["检查学号是否填写，这一步可以在浏览器里完成","只要浏览器放行，服务器就可以直接判定登录成功","在个人主页上看到自己的姓名，就能证明下一次预约请求也已获准","服务器返回登录失败时，前端仍可以正常显示错误提示"]},
+  {"id":"30","label":"页面与存储","title":"刷新或换一台电脑，哪些内容还能找回来？","hint":"小林登录了同一个账号。网页加载时会分别读取浏览器和服务器保存的内容。浏览器没有开启跨设备同步。","rows":[["草稿甲","只存在当前页面的 JavaScript 变量里。"],["草稿乙","已存入这台电脑当前浏览器的 localStorage，本地数据没有清除。"],["已交作业","已写入服务器数据库，可以按账号查询。"]],"claims":["正常刷新并重新加载页面后，草稿甲会随账号一起恢复","在这台电脑上用同一浏览器重新打开原网址，可以读回草稿乙","在另一台电脑上登录同一账号，就能从那台电脑的 localStorage 读出草稿乙","即使原电脑关机，换台电脑联网登录也能查询已交作业"]},
+  {"id":"31","label":"提交与写入","title":"页面已经显示“提交成功”，作业存进数据库了吗？","hint":"下面是同一次提交的完整记录。数据库事务回滚时，本次事务里的改动全部撤销。","rows":[["10:01:00","学生点击提交。页面立刻显示“提交成功”。"],["10:01:01","服务器收到作业，开始写入。"],["10:01:02","写入失败，事务已回滚。服务器返回失败，页面没有更新。"]],"claims":["成功提示出现时，服务器还没收到这次提交","服务器收到了作业，数据库里就会保留本次新记录","可以用“服务端写入失败”作为测试场景，检查页面是否改为提示失败","页面可以先显示“提交中”，等服务器确认写入成功后再提示成功"]},
+  {"id":"32","label":"并发预约","title":"两个人同时抢最后一个座位，怎么避免重复预约？","hint":"同一个座位在同一时段只能有一条预约。两人用不同的手机，服务器现在按“先查询，再写入”两步处理。","rows":[["小林","查到 12 号座位空闲，还没有写入预约。"],["小周","也查到 12 号座位空闲。"],["数据库","目前没有限制同一时段出现两条相同座位的记录。"]],"claims":["两次写入都执行时，可能产生两条预约记录","两个人提交后各自禁用手机上的预约按钮，就可以避免两人订到同一座位","给每条订单一个不同的订单号，就能防止同一座位在同一时段被重复预约","可让数据库限制“座位号和时段”的组合不能重复，再向写入失败的一方提示座位已被占用"]},
+  {"id":"33","label":"列表、字典与集合","title":"保存三个人的成绩，哪些做法符合需求？","hint":"每人一个唯一学号，每人只有一个成绩。需要保留每个人的成绩、按学号查分，并统计有几种不同分数。","snippet":"scores = {\n    \"S01\": 80, \"S02\": 80,\n    \"S03\": 95\n}\nmarks = list(scores.values())\nunique = set(marks)","claims":["scores 允许两个学号对应相同的分数","marks 中会保留两个 80","len(unique) 等于参加考试的人数","只保留 unique，仍能查到 S02 的成绩","scores[\"S03\"] 可以直接取出 S03 的分数"]},
+  {"id":"34","label":"对话历史","title":"用户和助手都说了“你好”，程序会保留几条记录？","hint":"助手要保留每条消息、发送者和发送顺序。下面的 Python 代码把相同对话分别存进两种结构。","snippet":"messages = [\n    (\"用户\", \"你好\"),\n    (\"助手\", \"你好\"),\n    (\"用户\", \"再见\")\n]\nlast = {}\nfor role, text in messages:\n    last[role] = text","claims":["messages 里两条内容相同的“你好”都会保留","last 中会有三个键，分别对应三条消息","循环结束后，last[\"用户\"] 的值是“再见”","只保留 last 就足以还原这段对话的全部内容和顺序"]},
+  {"id":"35","label":"队列与栈","title":"处理排队任务和撤销编辑，下一步分别轮到谁？","hint":"两组操作互不影响。任务按先提交先处理的顺序执行。编辑器每次撤销最近一次还没被撤销的操作。","rows":[["任务记录","依次提交 A、B、C。A 已处理完，随后又提交了 D。"],["编辑记录","依次输入甲、乙、丙，已经撤销了一次。"]],"claims":["下一个处理的任务是 D","待处理任务可以用先进先出的队列保存","再撤销一次时，被撤销的是输入乙的操作","若依次把编辑操作放入栈顶，每次从栈顶取出一项，能实现这里的撤销顺序"]},
+  {"id":"36","label":"调试与边界","title":"程序没有报错，为什么少列出了一间自习室？","hint":"三位同学要坐在一起，剩余座位至少有 3 个就符合要求。请根据现有代码判断。","snippet":"free = {\"A\": 2, \"B\": 3, \"C\": 4}\nneed = 3\nrooms = []\nfor room, count in free.items():\n    if count > need:\n        rooms.append(room)","claims":["当前程序只会把 C 放入 rooms","把判断条件改为 count >= need 可以让 B 也入选","只测试剩余座位为 2 和 4 的房间，就能发现这个问题","用 2、3、4 三组数据核对预期房间名单，能检查刚好够、少一个和多一个座位的情况"]}
 ];
 const levelsOfCertainty=['有把握','有点犹豫','主要靠猜'];
-const unknown='暂时判断不了';
+const unknownOptions=['没学过','学过，还不会','有印象，拿不准'];
 const letterFor=i=>String.fromCharCode(65+i);
 const escapeText=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 function pythonText(script){
@@ -816,16 +937,16 @@ const coreCount=mainQs.length;
 const advancedFrom=coreCount/4;
 const practiceQs=practiceSet.map(item=>({
   ...item,advanced:true,
-  options:[...item.claims.map((claim,i)=>[letterFor(i)+'. '+claim,letterFor(i)]),[unknown,unknown,1]]
+  options:[...item.claims.map((claim,i)=>[letterFor(i)+'. '+claim,letterFor(i)]),...unknownOptions.map(label=>[label,label,1])]
 }));
 mainQs.push(...practiceQs);
 let certainty={};
 const hasJudgment=q=>q.advanced&&answer(q).some(i=>!q.options[i][2]);
-const confidence=q=>hasJudgment(q)?(levelsOfCertainty[certainty[q.id]]||'未标注'):'';
+const confidence=q=>hasJudgment(q)?(levelsOfCertainty[certainty[q.id]]||''):'';
 function confidenceControl(q){
   const n=q.id;
   return '<div id="confidence'+n+'" class="certainty" role="group" aria-labelledby="confidenceLabel'+n+'" hidden>'+
-    '<span class="prompt" id="confidenceLabel'+n+'">这道题你有多大把握？<small>选填</small></span>'+
+    '<span class="prompt" id="confidenceLabel'+n+'">把握标记</span>'+
     '<div class="cert-buttons">'+levelsOfCertainty.map((s,k)=>
       '<button type="button" aria-pressed="false" data-cert="'+k+'">'+s+'</button>').join('')+'</div></div>';
 }
@@ -842,121 +963,75 @@ function renderChoiceResult(q,items){
     (hasJudgment(q)?items.map(it=>'<span class="chosen-detail">'+escapeText(it.full)+'</span>').join(''):'')+'</button>';
 }
 
-// 用主选项的唯一短名绑定追问。短名也是汇总中说明补充回答来源的文字。
-const followSpec={
-  1:[
-    ['函数传参与返回','写一个查询自习室空位的函数，你能独立完成哪几步？','能独立写','传入教室名|按名字查空位数|返回空位数|区分满座和查无此室|换教室名测试','还需要看例子']
-  ],
-  2:[
-    ['计算小程序','这个小程序里，哪几步是你写的？','自己写过','读入数字|把输入转成数值|求和算平均分|按比例换算|处理空输入','主要照着示例做'],
-    ['小游戏','哪些游戏规则是你自己写的？','自己写过','生成随机数或题目|提示猜大了或猜小了|判断答题对错|记录得分|限制重试次数','主要照着示例做'],
-    ['名单或成绩统计','你给名单或成绩表写过哪些处理规则？','自己写过','按学号去重|筛出不及格的同学|按班级算平均分|按分数排名','主要照着示例做'],
-    ['表格或图表','处理表格时，你能独立做哪几步？','能独立做','读指定的行或列|补齐缺失数据|画图并标注坐标|保存处理后的表格','需要别人带着做'],
-    ['批量整理文件','一次改很多文件时，哪些处理是你自己写的？','自己写过','按后缀挑文件|拼出新文件名|预览改名前后对照|处理重名|按类型分文件夹','主要照着示例做'],
-    ['联网取数','获取数据时，你自己做过哪几步？','亲手做过','发送请求|从网页中提取内容|从 JSON 取字段|翻页取数|保存抓到的数据','主要使用现成脚本'],
-    ['其他程序','回想那个程序，你自己负责了哪些部分？','独立完成','确定输入和输出|把任务拆成步骤|写核心逻辑|设计测试数据|排查运行问题','主要照着示例做']
-  ],
-  6:[
-    ['终端切目录','你怎么在终端里找到项目文件夹？','用过的方法','查看当前路径|列出文件夹|用相对路径进入|粘贴完整路径|处理路径里的空格','只照着给定命令做'],
-    ['命令运行脚本','运行脚本的命令里，你改过哪些部分？','自己改过','Python 解释器|脚本路径|传给脚本的参数|输出保存位置','只运行过原命令'],
-    ['安装第三方库','装库时，你还做过哪些操作？','安装经验','指定库的版本|照依赖清单批量装|检查是否装成功|解决装完仍不能导入的问题','只照着安装命令做'],
-    ['建虚拟环境','建好虚拟环境以后，你自己做过哪些设置？','建好环境后','激活环境|在里面装库|让编辑器使用这个环境|确认脚本用了哪个 Python','建好后还没自己设置过'],
-    ['使用 Git','你自己用过哪些 Git 操作？','实际操作','克隆项目|拉取更新|查看本地改动|切换分支|提交改动','只跟着演示操作过'],
-    ['配环境变量','设置环境变量后，你怎么确认程序能读到它？','验证方式','在终端检查是否存在|用 Python 读取|重启编辑器后再试|运行依赖这个变量的功能','没有单独检查']
-  ],
-  8:[
-    ['试调接口','试接口时，你改过请求里的哪些内容？','调试时改过','请求地址|GET 或 POST|网址里的查询参数|请求头|发送的数据','只打开过现成链接或示例'],
-    ['发请求取数','请求数据时，哪几步是你自己写的？','自己写过','拼查询参数|发送请求|检查状态码|读取返回的 JSON|处理超时','只运行过现成代码'],
-    ['使用密钥或令牌','接口要求身份验证时，你亲手处理过什么？','凭证处理','从环境变量取密钥|按文档放入请求头|更新过期令牌|排查权限报错','别人已经配好'],
-    ['向接口提交数据','你往接口里发过哪些形式的数据？','提交过','普通文本|JSON 对象|表单字段|上传的文件','记不清了'],
-    ['排查接口错误','上次接口请求失败，你根据什么找到了问题？','排错线索','状态码|返回的错误说明|实际发出的参数|接口文档里的示例|调用次数和额度','查过，但还没定位到']
-  ],
-  11:[
-    ['生成后复制运行','跑通 AI 写的代码后，你还做了什么？','运行之后','自己读关键逻辑|让 AI 解释某一行|换输入核对结果|自己改一段再跑','能跑就结束了'],
-    ['看提示自己改','AI 给了提示以后，哪些修改是你自己完成的？','根据提示做了','定位要改的行|把思路写成代码|调整判断条件|用原输入复测','主要跟着示范改'],
-    ['编辑器补全','你通常怎么处理自动补全的代码？','处理补全','直接接受|读过再接受|只留需要的几行|接受后改变量或逻辑|运行后再决定','记不清了'],
-    ['让 AI 改项目文件','AI 直接改了文件以后，你会检查哪些地方？','修改后检查','它改了哪些文件|每处改动的内容|改后能否运行|原有功能有没有受影响','没有专门检查'],
-    ['让 AI 运行或测试','AI 跑完程序或测试，你亲自看过哪些结果？','亲自看过','终端输出|报错位置|失败的测试用例|预期和实际的差异|修改后的复测结果','只看它总结的结论']
-  ],
-  12:['Cursor','Trae','GitHub Copilot','Codex','Claude Code','通义灵码','其他编程助手','用过，名称忘了'].map((tool,i)=>[
-    tool, (i<6?'用 '+tool+' 时，':i===6?'用其他编程助手时，':'回想那个忘了名字的助手，')+'你让它做过哪些事？',
-    '用来做过','解释代码|补全代码|查项目文件|直接改文件|执行命令或测试|根据报错继续改','记不清具体用法'
-  ]),
-  14:[
-    ['联网搜索并附来源','AI 给出搜索结果后，你点开来源核对过什么？','核对过','原文有没有这句话|数据和日期|来源是谁|多个网页说法是否一致','没点开过来源'],
-    ['读上传文件','你怎么核对 AI 的回答和文件原文？','核对方式','找原文片段|比对页码|抽查表格数字|用已知答案提问','没有核对过'],
-    ['运行代码','AI 展示运行结果时，你还能看到什么？','亲眼见过','实际执行的代码|运行进度|输出或报错|生成的图表或文件','只看到文字结论'],
-    ['多步查资料','从查资料到生成报告，你看到过哪些中间步骤？','观察到','拆分子问题|分次搜索|打开多个来源|对照来源整理结论','只看到最后的报告'],
-    ['按结果继续查','第二次搜索和第一次的结果有什么关系？','再次搜索的原因','第一次没找到|还缺一个数据|发现说法冲突|根据新线索换关键词','不清楚它为什么又查'],
-    ['建日程或提醒','AI 说安排好了，你在哪里见到了这条日程或提醒？','确认位置','对话里的日程卡片|日历应用|提醒事项列表|到点收到的通知','只看到了它的回复'],
-    ['操作网页','你看到 AI 在网页上做了哪些事？','网页操作','打开指定页面|找到并点击控件|填写表单|提交前停下等确认|展示提交结果','没看清操作过程']
-  ],
-  15:[
-    ['在线调试页','你在调试页上改过哪些设置？','改过的设置','选择模型|设置助手角色|修改输入消息|限制回复长度|调随机性参数','只发送过平台示例'],
-    ['接口调试工具','给模型发请求时，你填过哪些内容？','请求内容','接口地址|认证信息|模型名称|对话消息列表|输出参数','只运行过导入的请求'],
-    ['运行 Python 示例','跑通 Python 示例以后，你自己改过哪一段？','修改示例','换模型|改提示词|只提取回复文字|带上上一轮对话|处理调用报错','只跑过原示例'],
-    ['自己写调用代码','从发送请求到收到回复，哪些代码你能自己写？','能独立写','创建调用客户端|组装对话消息|提取回复内容|逐段接收输出|处理请求失败','需要参照完整示例'],
-    ['运行本地模型','在本机运行模型时，你做过哪些操作？','本机操作','下载模型文件|启动模型|调整运行参数|用程序连接本地服务','只用过别人配好的环境'],
-    ['接入已有程序','接入模型时，你负责程序里的哪些环节？','负责的环节','获取用户输入|加入上下文|发起模型请求|把结果显示出来|保留历史消息|处理接口失败','主要由别人或 AI 接入']
-  ],
-  16:[
-    ['接入现成插件','接入插件时，你自己做了哪几步？','自己做过','选择要启用的插件|授权访问|设置调用条件|把用户输入传给插件|测试插件返回值','平台已经配好'],
-    ['接入自写函数','模型调用这个函数时，你负责哪几步？','亲手做过','说明函数用途|定义输入参数|读取模型给出的参数|执行对应函数|把结果传回模型','调用过程由框架或别人处理'],
-    ['回传结果再决策','工具返回结果后，你让助手怎么做？','实际处理','信息足够就回答|缺信息再查一次|查不到就追问用户|调用失败时重试|达到次数上限就停','后续步骤由框架或别人处理']
-  ],
-  18:[
-    ['重跑或重启','重跑程序后，你又试了什么？','重跑后','用同样输入重现问题|比较两次输出|检查运行环境|换组输入再试','重跑后没再查'],
-    ['定位报错行','找到报错的那一行后，你具体看了什么？','定位后检查','出错的表达式|变量值或类型|函数收到的参数|调用这个函数的代码','只找到了行号'],
-    ['搜索报错','搜到解决办法后，你怎么处理？','找到资料后','核对版本是否相同|直接照着改|只改相关部分|用原来的输入复测','没找到可用的办法'],
-    ['请 AI 排查','AI 分析了报错后，你怎么处理它给的建议？','采用建议时','直接替换代码|让它解释出错原因|按提示自己改|用出错的输入复测','没继续处理'],
-    ['打印中间值','为了定位错误，你打印过什么？','打印过','原始输入|变量类型|循环每一轮的值|函数的返回值','记不清了'],
-    ['逐项修改验证','每次运行后，你会对比哪些结果？','对比过','报错有没有变化|中间值有没有变化|结果是否符合预期|其他输入是否也正常','记不清了'],
-    ['请人排查','听完同学或老师的解释后，你自己做了什么？','求助之后','自己重新操作|复述报错原因|换数据验证|记下解决办法','没有再操作']
-  ]
-};
+// 保留追问在上一版的标识。调整题库时不把旧答案错配到别的选项。
+const followSpec=[
+  ["1a","函数传参与返回","写一个查询自习室空位的函数，你能独立完成哪几步？","能独立写","传入教室名|按名字查空位数|返回空位数|区分满座和查无此室|换教室名测试","还需要看例子"],
+  ["2a","计算小程序","这个小程序里，哪几步是你写的？","自己写过","读入数字|把输入转成数值|求和算平均分|按比例换算|处理空输入","主要照着示例做"],
+  ["2b","小游戏","哪些游戏规则是你自己写的？","自己写过","生成随机数或题目|提示猜大了或猜小了|判断答题对错|记录得分|限制重试次数","主要照着示例做"],
+  ["2c","名单或成绩统计","你给名单或成绩表写过哪些处理规则？","自己写过","按学号去重|筛出不及格的同学|按班级算平均分|按分数排名","主要照着示例做"],
+  ["2d","表格或图表","处理表格时，你能独立做哪几步？","能独立做","读指定的行或列|补齐缺失数据|画图并标注坐标|保存处理后的表格","需要别人带着做"],
+  ["2e","批量整理文件","一次改很多文件时，哪些处理是你自己写的？","自己写过","按后缀挑文件|拼出新文件名|预览改名前后对照|处理重名|按类型分文件夹","主要照着示例做"],
+  ["6c","安装第三方库","装库时，你还做过哪些操作？","安装经验","指定库的版本|照依赖清单批量装|检查是否装成功|解决装完仍不能导入的问题","只照着安装命令做"],
+  ["8b","发请求取数","请求数据时，哪几步是你自己写的？","自己写过","拼查询参数|发送请求|检查状态码|读取返回的 JSON|处理超时","只运行过现成代码"],
+  ["11a","生成后复制运行","跑通 AI 写的代码后，你还做了什么？","运行之后","自己读关键逻辑|让 AI 解释某一行|换输入核对结果|自己改一段再跑","能跑就结束了"],
+  ["11d","让 AI 改项目文件","AI 直接改了文件以后，你会检查哪些地方？","修改后检查","它改了哪些文件|每处改动的内容|改后能否运行|原有功能有没有受影响","没有专门检查"],
+  ["11e","让 AI 运行或测试","AI 跑完程序或测试，你亲自看过哪些结果？","亲自看过","终端输出|报错位置|失败的测试用例|预期和实际的差异|修改后的复测结果","只看它总结的结论"],
+  ["15c","运行 Python 示例","跑通 Python 示例以后，你自己改过哪一段？","修改示例","换模型|改提示词|只提取回复文字|带上上一轮对话|处理调用报错","只跑过原示例"],
+  ["15d","自己写调用代码","从发送请求到收到回复，哪些代码你能自己写？","能独立写","创建调用客户端|组装对话消息|提取回复内容|逐段接收输出|处理请求失败","需要参照完整示例"],
+  ["16a","接入现成插件","接入插件时，你自己做了哪几步？","自己做过","选择要启用的插件|授权访问|设置调用条件|把用户输入传给插件|测试插件返回值","平台已经配好"],
+  ["16b","接入自写函数","模型调用这个函数时，你负责哪几步？","亲手做过","说明函数用途|定义输入参数|读取模型给出的参数|执行对应函数|把结果传回模型","调用过程由框架或别人处理"],
+  ["16c","回传结果再决策","工具返回结果后，你让助手怎么做？","实际处理","信息足够就回答|缺信息再查一次|查不到就追问用户|调用失败时重试|达到次数上限就停","后续步骤由框架或别人处理"]
+];
 const questions=mainQs.flatMap(parent=>{
-  const defs=followSpec[parent.id]||[];
   const seen=new Set();
-  parent.children=defs.map(([label,title,aspect,choices,none],k)=>{
+  const defs=followSpec.filter(([id])=>parseInt(id,10)===Number(parent.id));
+  parent.children=defs.map(([id,label,title,aspect,choices,none])=>{
     const trigger=parent.options.findIndex(opt=>opt[1]===label);
     if(trigger<0||seen.has(trigger)||parent.options[trigger][2])throw Error('请核对选项 '+parent.id+' '+label);
     seen.add(trigger);
-    return {
-      id:parent.id+String.fromCharCode(97+k),parent:parent.id,trigger,label,title,aspect,
-      options:[...choices.split('|').map(s=>[s,s]),[none,none,1]]
-    };
+    const fallback='不会或记不清了';
+    return {id,parent:parent.id,trigger,label,title,aspect,
+      options:[...choices.split('|').map(s=>[s,s]),[none,none,1],[fallback,fallback,1]]};
   });
   return [parent,...parent.children];
 });
-
 const byId=id=>document.getElementById(id);
 const all=(selector,base=document)=>Array.from(base.querySelectorAll(selector));
 const icon=name=>'<svg class="ic" aria-hidden="true"><use href="#i-'+name+'"/></svg>';
 const pad=n=>String(n).padStart(2,'0');
-const key='agent-learning-28-v6:'+location.pathname;
+const key='agent-learning-36-v7:'+location.pathname;
+const oldKey='agent-learning-28-v6:'+location.pathname;
+const gaps=byId('gaps');
 const nav=byId('navDialog'), confirmBox=byId('confirmDialog');
 const app=byId('questions');
 const lookup=new Map(questions.map(q=>[q.id,q]));
 const number=q=>parseInt(q.id,10);
 const code=q=>pad(number(q))+(q.parent?q.id.slice(-1):'');
 const group=q=>Math.floor((number(q)-1)/4);
-const mainCount=coreCount;
+const mainCount=mainQs.length;
 const folded=new Set();
 let state={};
-let path=[],missing=[];
+let path=[],missing=[],highlightMatrix=false;
 const answer=q=>state[q.id]||[];
 const done=q=>q.matrix?concepts.every((_,i)=>answer(q)[i]>=0):answer(q).length>0;
+const completedMain=()=>mainCount-missing.filter(q=>!q.parent).length;
+const blankRows=()=>concepts.flatMap((_,i)=>answer(lookup.get('13'))[i]>=0?[]:[i]);
+function paintMatrix(){rows.forEach((row,i)=>row.classList.toggle('miss',highlightMatrix&&blankRows().includes(i)));}
 const relevant=q=>!q.parent||(state[q.parent]||[]).includes(q.trigger);
 function rebuild(){
   path=questions.filter(relevant);
   for(const q of questions)if(!relevant(q)){delete state[q.id];folded.delete(q.id);}
-  missing=mainQs.filter(q=>!q.advanced&&!done(q));
+  missing=path.filter(q=>!done(q));
   for(const q of practiceQs)if(!hasJudgment(q))delete certainty[q.id];
 
 }
 function load(){
-  let saved;
-  try{saved=JSON.parse(localStorage.getItem(key));}catch(e){return;}
+  let saved,fromOld=false;
+  try{
+    const current=localStorage.getItem(key);
+    fromOld=current===null;
+    saved=JSON.parse(fromOld?localStorage.getItem(oldKey):current);
+  }catch(e){return;}
   if(!saved||!saved.state)return;
   for(const q of practiceQs){
     const c=saved.certainty?.[q.id];
@@ -966,6 +1041,12 @@ function load(){
   for(const q of questions){
     const stored=saved.state[q.id];
     if(!Array.isArray(stored))continue;
+    if(fromOld&&number(q)>28)continue;
+    // 旧版未区分不会的原因，仅保留原选项，不能代学生推断。
+    if(q.advanced&&number(q)<=28&&(fromOld?stored.includes(q.claims.length):stored.includes(q.options.length))){
+      q.options.push(['暂时判断不了','暂时判断不了',1]);
+      state[q.id]=[q.options.length-1];continue;
+    }
     if(q.matrix){
       state[q.id]=concepts.map((_,i)=>Number.isInteger(stored[i])&&levels[stored[i]]?stored[i]:-1);
     }else{
@@ -980,9 +1061,10 @@ function save(){
   try{
     const hasData=Object.values(state).some(a=>a.some(n=>n>=0));
     if(hasData)localStorage.setItem(key,JSON.stringify({state,certainty,folded:[...folded]}));
+    else if(localStorage.getItem(oldKey)!==null)localStorage.setItem(key,JSON.stringify({state:{},certainty:{},folded:[]}));
     else localStorage.removeItem(key);
   }catch(e){
-    byId('status').textContent='进度无法暂存，请在关闭网页前导出答案。';
+    byId('status').textContent='本页无法暂存进度，请一次填完并导出。';
   }
 }
 function modal(box){box.showModal();}
@@ -1000,7 +1082,7 @@ function detailFor(child,source){
     '<button class="fold" type="button" data-fold="'+id+'" aria-expanded="false" aria-controls="detail'+id+'">'+
       '<span class="turn" aria-hidden="true"></span>'+
       '<span class="fold-text"><span class="childTitle" id="title'+id+'">'+child.title+'</span><span class="compact-answer" hidden></span></span>'+
-      '<span class="noreply">选填</span></button>'+
+      '<span class="noreply">待填</span></button>'+
     '<div class="extra-choices" id="detail'+id+'" hidden>'+child.options.map((_,i)=>labelFor(child,i)).join('')+'</div></section>';
 }
 function optionFor(q,i){
@@ -1014,24 +1096,24 @@ function optionFor(q,i){
 function makeQuestion(q){
   const n=q.id;
   const choices=q.matrix?'<div class="matrix">'+concepts.map((c,k)=>
-    '<div class="concept-row" role="radiogroup" aria-labelledby="concept'+k+'"><div class="concept" id="concept'+k+'">'+c[0]+(c[1]?'<em>'+c[1]+'</em>':'')+'</div>'+
+    '<div class="concept-row" tabindex="-1" role="radiogroup" aria-labelledby="concept'+k+'"><div class="concept" id="concept'+k+'">'+c[0]+(c[1]?'<em>'+c[1]+'</em>':'')+'</div>'+
     levels.map((l,j)=>'<label class="level"><input type="radio" name="concept'+k+'" value="'+j+'"><span>'+l+'</span></label>').join('')+'</div>'
   ).join('')+'</div>':
+    q.advanced?'<div class="choices">'+q.claims.map((_,i)=>optionFor(q,i)).join('')+'<div class="unknowns" role="group" aria-label="不会判断时选一项">'+q.options.map((op,i)=>op[2]?labelFor(q,i):'').join('')+'</div></div>':
     '<div class="choices'+(q.children.length?' branching':(q.short?' short':''))+'">'+q.options.map((_,i)=>optionFor(q,i)).join('')+'</div>';
-  const header='<div class="qhead"><span class="qno">'+code(q)+'</span><h2 id="title'+n+'">'+q.title+'</h2><span class="type">'+(q.matrix?'每行单选':'可多选')+'</span></div>';
+  const header='<div class="qhead"><span class="qno">'+code(q)+'</span><h2 id="title'+n+'">'+escapeText(q.title)+'</h2><span class="type">'+(q.matrix?'每行单选':'可多选')+'</span></div>';
   const hints=q.hint?'<p class="hint" id="hint'+n+'">'+q.hint+'</p>':'';
   return '<section tabindex="-1" class="question mainq'+(q.advanced?' practice':'')+'" data-id="'+n+'" id="q'+n+'" role="group" aria-labelledby="title'+n+'"'+(q.hint?' aria-describedby="hint'+n+(q.advanced?' case'+n:'')+'"':'')+'>'+
     header+hints+(q.advanced?showCase(q):'')+choices+(q.advanced?confidenceControl(q):'')+'</section>';
 }
+load();
 app.innerHTML=sections.map(([title,graphic],i)=>{
-  const optional=i>=advancedFrom;
-  const note=i===advancedFrom?'<div class="practice-intro"><span>下面 8 题选做。根据题中条件，选出你认为成立的所有说法。<br>不用运行代码或查资料。拿不准时可以标记把握程度，也可以选“暂时判断不了”。</span>'+
-    '<button class="jumpReport" type="button">直接看汇总'+icon('down')+'</button></div>':'';
-  return '<section class="group" id="g'+i+'" aria-label="'+title+'">'+(i?'<div class="groupTitle">'+icon(graphic)+title+
-    (optional?'<span class="opt-badge">进阶选做</span>':'')+'</div>':'')+note+
+  const cases=i>=advancedFrom;
+  const note=i===advancedFrom?'<div class="practice-intro"><strong>第 21–36 题请独立作答</strong><p>可以翻阅教科书、课堂讲义和个人笔记。请勿上网搜索、使用 AI 或请他人帮忙。</p><p>选出你认为成立的所有说法。不会时，选最符合自己情况的一项即可。</p></div>':cases?'<p class="case-instruction">可翻阅教科书、讲义和笔记。请独立判断，不上网搜索，不使用 AI。</p>':'';
+  const heading=i?'<div class="groupTitle">'+icon(graphic)+title+(cases?'<span class="opt-badge">独立作答</span>':'')+'</div>':'';
+  return '<section class="group" tabindex="-1" id="g'+i+'" aria-label="'+title+'">'+heading+note+
     mainQs.filter(q=>group(q)===i).map(makeQuestion).join('')+'</section>';
 }).join('');
-
 const card=q=>byId('q'+q.id);
 // 子题嵌在主选项内部。只绑定本题的控件，不能把子题的勾选算进主问题。
 const controls=new Map(questions.map(q=>[q.id,all(q.matrix?'input':'input[name="q'+q.id+'"]',card(q))]));
@@ -1059,7 +1141,7 @@ if(columns.addEventListener)columns.addEventListener('change',arrangeOptions);
 else columns.addListener(arrangeOptions);
 let currentSection=-1;
 document.querySelector('nav.navs').innerHTML=sections.map(([s,ic],i)=>
-  (i===advancedFrom?'<div class="opt-nav">进阶选做<span id="advancedCount">0 / 8</span></div>':'')+
+  (i===advancedFrom?'<div class="nav-divider" aria-hidden="true"></div>':'')+
   '<button class="nav-item" data-index="'+i+'" data-to="'+(4*i+1)+'">'+icon(ic)+s+'<small></small></button>'
 ).join('');
 const navItems=all('.nav-item');
@@ -1085,11 +1167,13 @@ function paintDetail(q){
   compact.hidden=!showAnswer;
   compact.textContent=showAnswer?(aspectFor(q)?q.aspect+'　':'')+picked.join('、'):'';
   const note=el.querySelector('.noreply');
-  note.textContent=open?(picked.length?'已选 '+picked.length+' 项':'选填'):'展开';
+  note.classList.toggle('pending',!picked.length);
+  note.textContent=!picked.length?(open?'待填':'展开补填'):open?'已选 '+picked.length+' 项':'展开';
 }
 function paint(q){
   const el=card(q),fields=controls.get(q.id),a=answer(q);
   if(q.advanced)paintConfidence(q);
+  if(q.matrix)paintMatrix();
   if(q.parent)paintDetail(q);
   else{
     const count=a.filter(n=>n>=0).length;
@@ -1143,52 +1227,67 @@ function renderAnswers({q,items}){
   }else{
     body=items.map(it=>{
       const link=it.child||q;
-      const response=it.replies.length?'<span class="recap-detail"><span class="turn" aria-hidden="true"></span><span>'+(aspectFor(it.child)?'<b>'+it.child.aspect+'</b>':'')+it.replies.join('、')+'</span></span>':'';
+      const response=it.replies.length?'<span class="recap-detail"><span class="turn" aria-hidden="true"></span><span>'+(aspectFor(it.child)?'<b>'+it.child.aspect+'</b>':'')+it.replies.join('、')+'</span></span>':(it.child?'<span class="child-pending">追问待填</span>':'');
       return '<button class="answer-row linked-row" data-to="'+link.id+'" title="回到这项选择">'+
         '<span class="recap-choice">'+it.full+'</span>'+response+'</button>';
     }).join('');
   }
   return '<section class="review-block">'+heading+'<div class="recap-content">'+body+'</div></section>';
 }
+function gapButtons(rowsToFill,children){
+  return rowsToFill.map(q=>{
+    const label=children?pad(number(q))+' · '+q.label:code(q)+(q.matrix?'（剩 '+blankRows().length+' 行）':'');
+    return '<button type="button" data-gap="'+q.id+'" title="'+escapeText(q.title)+'" aria-label="'+escapeText('补填 '+label+' '+q.title)+'">'+escapeText(label)+'</button>';
+  }).join('');
+}
+function gapGroups(){
+  return [false,true].map(children=>{
+    const items=missing.filter(q=>!!q.parent===children);
+    if(!items.length)return '';
+    return '<div class="gap-group"><h3>'+(children?'追问':'主问题')+' · '+items.length+' '+(children?'项':'题')+'</h3><div class="gap-items">'+gapButtons(items,children)+'</div></div>';
+  }).join('');
+}
+function reviewMissing(){
+  if(!missing.length)return;
+  byId('gapTitle').textContent='还有 '+missing.length+' 项未完成';
+  byId('gapList').innerHTML=gapGroups();
+  if(!gaps.open)modal(gaps);
+  byId('gapList').scrollTop=0;
+}
 function buildSummary(){
   selectionGroups=collectGroups();
   byId('exportNotice').textContent='';
   const count=selectionGroups.length;
   byId('report').hidden=!count;
-  const {main,extras,advanced}=summaryCounts();
-  byId('summaryCount').textContent='自评 '+main+' · 补充 '+extras+' · 进阶 '+advanced;
-  byId('summaryHint').textContent=count?'请把下载的 TXT 文件发给老师。':'选好后，点击「导出答案」下载 TXT 文件。';
+  const {extras}=summaryCounts();
+  byId('summaryCount').textContent='主问题 '+completedMain()+'/'+mainCount+' · 追问 '+extras+'/'+(path.length-mainCount);
+  byId('summaryHint').textContent=missing.length?'补齐未答项后，点击「导出答案」下载 TXT 文件。':'已全部完成。请导出答案，把下载的 TXT 文件发给老师。';
   byId('answerList').innerHTML=selectionGroups.map(renderAnswers).join('');
-  byId('unfinished').hidden=missing.length===0;
-  byId('lack').textContent='还有 '+missing.length+' 道自评题未填完，展开查看题号';
-  byId('missing').innerHTML=missing.map(q=>'<button data-to="'+q.id+'" title="'+q.label+' · '+q.title+'" aria-label="回到 '+code(q)+' '+q.label+'">'+code(q)+'</button>').join('');
+  byId('unfinished').hidden=!missing.length;
+  byId('lack').textContent='还有 '+missing.length+' 项未完成，展开查看';
+  byId('missing').innerHTML=gapGroups();
   byId('reset').disabled=!count;
-}
-
-function mobileProgress(){
-  const advanced=currentSection>=advancedFrom&&currentSection<sections.length;
-  const n=advanced?summaryCounts().advanced:mainCount-missing.length;
-  const size=advanced?practiceQs.length:mainCount;
-  byId('mobileCount').textContent=n;
-  document.querySelector('.mprogress .total').textContent=size;
-  document.querySelector('.mprogress .fill').style.width=(100*n/size)+'%';
-  document.querySelector('.mprogress').setAttribute('aria-label',(advanced?'进阶选做':'自评')+'已填 '+n+' 题，共 '+size+' 题');
+  if(!missing.length)byId('unfinished').open=false;
 }
 function progress(){
-  const complete=mainCount-missing.length;
-  const {advanced,extras}=summaryCounts();
-  byId('count').textContent=complete;
-  byId('advancedCount').textContent=advanced+' / '+practiceQs.length;
-  byId('followCount').textContent=extras?'另有 '+extras+' 项补充回答':'追问可以跳过';
+  const complete=completedMain(),extras=path.length-mainCount;
+  byId('count').textContent=byId('mobileCount').textContent=complete;
+  const pendingChildren=missing.filter(q=>q.parent).length;
+  byId('followCount').textContent=extras?'追问 '+(extras-pendingChildren)+' / '+extras:'暂无追问';
+  all('[data-review]').forEach(b=>{
+    b.disabled=!missing.length;
+    b.querySelector('span').textContent=missing.length?'待填 '+missing.length+' 项':'全部完成';
+    b.setAttribute('aria-label',missing.length?'查看待填的 '+missing.length+' 项':'全部完成');
+  });
   const meter=document.querySelector('[role=progressbar]');
-  meter.setAttribute('aria-valuemax',mainCount);
   meter.setAttribute('aria-valuenow',complete);
-  meter.querySelector('.fill').style.width=(100*complete/mainCount)+'%';
-  mobileProgress();
+  all('.meter .fill').forEach(el=>el.style.width=(100*complete/mainCount)+'%');
   navItems.forEach((b,i)=>{
     const qs=mainQs.filter(q=>group(q)===i),n=qs.filter(done).length;
-    b.querySelector('small').innerHTML=n===qs.length?icon('done'):n+'/'+qs.length;
-    b.setAttribute('aria-label',(i>=advancedFrom?'进阶选做，':'')+sections[i][0]+'，已填 '+n+' 题，共 '+qs.length+' 题');
+    const pending=missing.filter(q=>group(q)===i&&q.parent).length;
+    b.querySelector('small').innerHTML=n===qs.length&&!pending?icon('done'):pending&&n===qs.length?'待补 '+pending:n+'/'+qs.length;
+    b.classList.toggle('needs-detail',pending>0);
+    b.setAttribute('aria-label',sections[i][0]+'，已填 '+n+' 题，共 '+qs.length+' 题'+(pending?'，待补 '+pending+' 项追问':''));
   });
 }
 function redraw(){
@@ -1246,7 +1345,6 @@ function updateSection(){
     if(yes)b.setAttribute('aria-current','location');else b.removeAttribute('aria-current');
   });
   byId('mobileSection').textContent=active===sections.length?'调查目录':sections[active][0];
-  mobileProgress();
 }
 let frame=0;
 window.addEventListener('scroll',()=>{
@@ -1255,7 +1353,7 @@ window.addEventListener('scroll',()=>{
 function chooser(){
   byId('menu').innerHTML=sections.map(([title],i)=>{
     const qs=path.filter(q=>group(q)===i);
-    return '<div class="nav-unit"><h3>'+(i>=advancedFrom?'进阶选做 · ':'')+title+'</h3><div class="grid">'+qs.map(q=>
+    return '<div class="nav-unit"><h3>'+(i>=advancedFrom?'独立作答 · ':'')+title+'</h3><div class="grid">'+qs.map(q=>
       '<button data-to="'+q.id+'" class="'+(done(q)?'filled ':'')+(q.id===currentId?'active':'')+
       '" title="'+q.title+'" aria-label="'+code(q)+' '+q.label+(done(q)?'，已填':'，待填')+'">'+code(q)+'</button>').join('')+'</div></div>';
   }).join('');
@@ -1275,65 +1373,69 @@ function showMenu(){
   chooser();
 }
 let currentId='';
-byId('openNav').onclick=showMenu;
-byId('closeNav').onclick=()=>nav.close();
-all('.jumpReport').forEach(btn=>btn.onclick=()=>go(byId('summary')));
-document.addEventListener('click',e=>{
-  const btn=e.target.closest('[data-to]');
-  if(!btn)return;
-  const target=byId('unit'+btn.dataset.to)||byId('q'+btn.dataset.to);
-  if(!target||target.hidden)return;
-  const q=lookup.get(btn.dataset.to);
+function locate(q,fromList=false,sectionStart=false){
+  if(!q||!relevant(q))return;
+  if(gaps.open)gaps.close();
+  if(nav.open)nav.close();
   if(q.parent)setOpen(q,true);
-  const isStart=q.advanced&&btn.matches('.nav-item')&&number(q)===coreCount+1;
-  if(isStart)groups[advancedFrom].setAttribute('tabindex','-1');
-  go(isStart?groups[advancedFrom]:target);
+  let target=q.parent?byId('unit'+q.id):card(q);
+  if(fromList&&q.matrix&&!done(q)){
+    highlightMatrix=true;
+    paintMatrix();
+    target=rows[blankRows()[0]];
+  }
+  if(sectionStart)target=groups[group(q)];
+  go(target);
   target.classList.remove('flash');
   requestAnimationFrame(()=>target.classList.add('flash'));
+}
+byId('openNav').onclick=showMenu;
+byId('closeNav').onclick=()=>nav.close();
+all('[data-review]').forEach(btn=>btn.onclick=reviewMissing);
+byId('dismissGaps').onclick=()=>gaps.close();
+byId('fillNext').onclick=()=>locate(missing[0],true);
+document.addEventListener('click',e=>{
+  const gap=e.target.closest('[data-gap]');
+  if(gap){locate(lookup.get(gap.dataset.gap),true);return;}
+  const btn=e.target.closest('[data-to]');
+  if(!btn)return;
+  const q=lookup.get(btn.dataset.to);
+  locate(q,false,btn.matches('.nav-item')&&q.advanced);
 });
 byId('backTop').onclick=()=>window.scrollTo({top:0,behavior:'instant'});
 byId('reset').onclick=()=>modal(confirmBox);
 byId('cancelReset').onclick=()=>confirmBox.close();
 byId('confirmReset').onclick=()=>{
-  confirmBox.close();state={};certainty={};folded.clear();redraw();byId('unfinished').open=false;
+  confirmBox.close();highlightMatrix=false;state={};certainty={};folded.clear();redraw();byId('unfinished').open=false;
   window.scrollTo({top:0,behavior:'instant'});
   byId('q1').focus({preventScroll:true});
 };
-load();redraw();
+redraw();
 window.addEventListener('pageshow',e=>{if(e.persisted)redraw();});
 
 // 文本完整保留主选项，紧接着列出该项的追问和作答。
 function answerText(){
-  const {main,extras,advanced}=summaryCounts();
-  const complete=mainCount-missing.length;
-  const undecided=practiceQs.filter(q=>done(q)&&!hasJudgment(q)).length;
-  const output=['AI Agent 开发 · 学前小调查 V6',
-    '自评已完成 '+complete+' / '+mainCount+' 题'+(main>complete?'，另有 '+(main-complete)+' 题填写了一部分':'')+'。补充回答共 '+extras+' 项。',
-    '进阶选做已填 '+advanced+' / '+practiceQs.length+' 题'+(undecided?'，其中 '+undecided+' 题暂时判断不了':'')+'。'];
+  if(missing.length)return '';
+  const {extras}=summaryCounts();
+  const output=['AI Agent 开发 · 学前小调查 V7',
+    '已完成 '+mainCount+' 道主问题和 '+extras+' 项追问。'];
   let prev=-1;
   for(const {q,items} of selectionGroups){
     if(group(q)!==prev){
       prev=group(q);
-      output.push('','【'+(q.advanced?'进阶选做 · ':'')+sections[prev][0]+'】');
+      output.push('','【'+sections[prev][0]+'】');
     }
     output.push('',code(q)+'  '+q.title);
     if(q.advanced){
       const note=confidence(q);
       output.push('  选项  '+items.map(it=>it.short).join('、')+(note?'  ｜  把握  '+note:''));
-      if(!note)continue;
+      if(!hasJudgment(q))continue;
     }
     for(const it of items){
       output.push('  · '+it.full);
-      if(it.replies?.length){
-        output.push('    └ '+it.child.title,'       '+it.replies.join('、'));
-      }
+      if(it.replies?.length)output.push('    └ '+it.child.title,'       '+it.replies.join('、'));
     }
-    if(q.matrix&&!done(q))output.push('  （本题已填 '+items.length+' / '+concepts.length+' 行）');
   }
-  const empty=mainQs.filter(q=>!q.advanced&&!answer(q).some(n=>n>=0)).map(code);
-  const skipped=practiceQs.filter(q=>!done(q)).map(code);
-  if(empty.length)output.push('','未作答的自评题  '+empty.join('、'));
-  if(skipped.length)output.push('','未作答的进阶题  '+skipped.join('、'));
   return output.join('\r\n');
 }
 let noticeTimer;
@@ -1344,10 +1446,9 @@ function notifyExport(text){
   noticeTimer=setTimeout(()=>{tip.textContent='';},3200);
 }
 function exportAnswerText(){
-  if(!selectionGroups.length){
-    notifyExport('先选一项，就可以导出答案了。');
-    return;
-  }
+  rebuild();
+  if(missing.length){reviewMissing();return;}
+  selectionGroups=collectGroups();
   const link=document.createElement('a');
   let url;
   try{
